@@ -1,6 +1,6 @@
 window.DASHBOARD_TISTORY = {
  "firstDay": "2026-11-04",
- "lastFetch": "2026-11-28 23:00",
+ "lastFetch": "2026-12-01 09:05",
  "days": {
   "2026-11-04": {
    "until": "24:00",
@@ -514,6 +514,54 @@ window.DASHBOARD_TISTORY = {
      2
     ]
    ],
+   "keywords": []
+  },
+  "2026-11-29": {
+   "until": "24:00",
+   "views": 12,
+   "inner": 30,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     8
+    ],
+    [
+     "pc98.atah.io",
+     "etc",
+     3
+    ],
+    [
+     "namu.wiki",
+     "etc",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-11-30": {
+   "until": "24:00",
+   "views": 3,
+   "inner": 11,
+   "domains": [
+    [
+     "pc98.atah.io",
+     "etc",
+     2
+    ],
+    [
+     "www.google.com",
+     "google",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-01": {
+   "until": "09:05",
+   "views": 0,
+   "inner": 0,
+   "domains": [],
    "keywords": []
   }
  }
