@@ -199,6 +199,12 @@ HTML·CSS·JS·데이터가 한 파일에 들어 있다. 외부 의존은 `map/w
   - 아이콘 SVG는 viewBox를 표시 크기와 1:1로 맞춰 쓴다는 전제다. 그래야 user unit 1이 화면 1px이 되어 아이콘마다 굵기가
     달라지지 않는다
 
+## 공유 푸터 (`footer.js`·`footer.css`)
+
+- 다른 레포의 게임 페이지(gensei-pc98·suiko-web-v2·haiyuki·kaisin)도 `https://atah.io/footer.js`를 불러 `#footer`를 그린다. `footer.js`는 그릴 때마다 `#footer` 안을 통째로 바꾸므로, 페이지가 푸터 안에 직접 넣은 요소는 남지 않는다.
+- 웹 앱 설치 줄: 페이지에 `<link rel="manifest">`가 있으면 `footer.js`가 © 줄 위에 "홈 화면에 추가" 링크 줄(`#install-row`)과 iOS 안내 줄(`#install-hint`)을 넣는다. 각 레포는 manifest만 연결하고 설치 코드를 따로 두지 않는다. 스타일은 `footer.js`가 `<style>`로 넣는다(`footer.css`를 안 쓰는 페이지가 있어서). 12px, 줄 높이 1.6, `#aaa`, 마우스를 올리면 `#ccc`에 점선 밑줄이다.
+- 설치 줄 표시 조건: `beforeinstallprompt`가 오면 보이고 누르면 설치 창을 띄운다(한 번 쓰면 숨김). iOS는 설치 API가 없어 항상 보이고 누르면 안내를 펼친다. 알려진 앱 내 브라우저(사용자 에이전트로 알아보는 것만)와 홈 화면 앱으로 실행 중일 때는 보이지 않는다.
+
 ## 개발 도구
 
 - `world/editor.html`에는 doctype이 없다. 넣으면 호환 모드(quirks)에서 표준 모드로 바뀌어 에디터 레이아웃이 달라질 수 있어, charset·lang만 넣었다(2026-09-27). 넣으려면 에디터 화면을 직접 확인하면서 할 것
