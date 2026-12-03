@@ -27,4 +27,21 @@
     --ui-border-w: 1px;
     --ico-stroke-w: 1.5px;
     --ico-stroke-w-thin: 1px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --plane: #1a1a1a;
+    --surface: #262626;
+    --surface-2: #333333;
+    --border: rgba(255, 255, 255, 0.22);
+    --text-primary: #cccccc;
+    --text-secondary: #aaaaaa;
+    --text-muted: #777777;
+    --link: #7ba6de;
 }

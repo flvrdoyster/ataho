@@ -1,11 +1,10 @@
 #footer {
     text-align: center;
-    /* 크기·행간·자간은 gensei-pc98 에뮬레이터 푸터와 통일(색만 페이지별로 다름).
-       폰트 종류는 부모 문서에서 상속. */
     font-size: 0.75em;
     font-family: inherit;
+    line-height: 1.5;
     z-index: 100;
-    line-height: normal;
+    color: var(--text-muted);
 }
 
 #footer p {
@@ -13,12 +12,13 @@
 }
 
 #footer a {
+    color: var(--text-secondary);
     text-decoration: underline;
-    /* 링크 색상도 부모 문서의 a 태그 전역 속성을 자연스럽게 따라갑니다 */
+    text-underline-offset: 2px;
 }
 
 #footer a:hover {
-    opacity: 0.7;
+    color: var(--text-primary);
 }
 
 #footer .footer-sep {
@@ -29,38 +29,30 @@
     letter-spacing: 0.05em;
 }
 
-/* Fixed footer style (배경이 강제로 어두워지므로 밝은 텍스트로 명시) */
 .footer-fixed #footer {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
     background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
-    padding: 8px 0;
+    padding: var(--space-2) 0;
     pointer-events: auto;
-    
-    color: rgba(187, 187, 187, 1);
+    color: var(--text-secondary);
 }
 
 .footer-fixed #footer a {
-    color: rgba(136, 204, 255, 1);
+    color: var(--text-primary);
 }
 
 .footer-fixed #footer a:hover {
-    color: rgba(255, 255, 255, 1);
-    opacity: 1;
+    opacity: 0.7;
 }
 
-/* Static footer style (부모 문서의 테마 색상을 상속받음) */
 .footer-static #footer {
     display: block;
     width: 100%;
     padding: 20px 0;
     margin-top: 20px;
-    text-align: center;
-    
-    color: inherit;
-    opacity: 0.8; /* 본문보다 살짝 옅게 표시하여 푸터 느낌 강조 */
 }
 
 @media (max-width: 768px) {

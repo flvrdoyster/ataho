@@ -178,12 +178,17 @@ HTML·CSS·JS·데이터가 한 파일에 들어 있다. 외부 의존은 `map/w
 - `<p>` 안에 `<ul>`·`<ol>`을 넣지 않는다. 브라우저가 `p`를 먼저 닫아 빈 `<p>`가 생긴다
 
 ## 공유 디자인 토큰 (`design-tokens.css`)
-밝은 배경 위에서 읽는 화면이 같이 쓰는 색·서체·형태 토큰이다. 읽는 페이지는 `blog/skin.html`·`blog/preview.html`
-(블로그 스킨과 미리보기), `kitan_manual/index.html`(환세희담 해설서), `viewer/map.html`(환세 지도)이다. 사이트 루트와
-미니게임은 어두운 톤(`style.css`)을 따로 쓰고, 대시보드도 자체 `dashboard/theme.css`를 쓰며 이 파일을 읽지 않는다.
-값을 바꾸면 위 네 페이지가 함께 바뀐다. 블로그 두 페이지는 `https://atah.io/design-tokens.css`로 읽어서 배포 전에는
-로컬에서 고친 값이 보이지 않는다.
-- `--text-muted`는 흰 배경에서 본문 대비 기준을 겨우 넘는 값이다. 더 밝히면 기준 아래로 떨어진다
+사이트가 같이 쓰는 색·서체·형태·간격 토큰이다. `:root`가 밝은 화면 값이고, `<html data-theme="dark">`인 페이지는 같은 이름에
+어두운 값을 받는다(`color-scheme`도 함께 바뀐다). 어두운 값은 gensei-pc98 에뮬레이터 `:root` 팔레트와 같다.
+- 밝은 화면: `blog/skin.html`·`blog/preview.html`(블로그 스킨과 미리보기), `kitan_manual/index.html`(환세희담 해설서),
+  `viewer/map.html`(환세 지도), `haiyuki_manual/index.html`(패유기 해설서)
+- 어두운 화면: 사이트 루트·`404.html`·미니게임(`balance`·`sweep`·`swim`)·`viewer/ani.html`. 페이지 자체 색은 여전히
+  `style.css`·`world/ui.css` 등이 정하고, 토큰은 공유 푸터가 읽는다
+- 대시보드는 같은 이름의 토큰을 자체 `dashboard/theme.css`에 따로 정의해 쓰며 이 파일을 읽지 않는다. 푸터도 그 값을 따른다
+블로그 두 페이지는 `https://atah.io/design-tokens.css`로 읽어서 배포 전에는 로컬에서 고친 값이 보이지 않는다.
+- `--text-muted`는 흰 배경에서 본문 대비 기준을 겨우 넘는 값이다. 더 밝히면 기준 아래로 떨어진다. 어두운 값 #777은 #1a1a1a
+  바탕에서 기준(4.5:1)에 조금 못 미친다
+- 간격은 `--space-1`(4px)·`--space-2`(8px)·`--space-3`(16px)이다
 - `--brand`(사이트 링크색)는 흰 배경 대비가 낮아 얇은 선·작은 글자로는 못 쓰고 큰 면(히어로, 강조 박스, 배경 틴트)에만
   쓴다. 선·글자·버튼처럼 대비가 필요한 자리는 같은 색상각의 진한 형제 `--accent`가 맡는다
 - `--font-ui`의 Noto Sans KR 폴백은 KoddiUDOnGothic에 한자와 일부 가나(장음부호 ー 등)가 없어서 둔다. 일본 원작 게임을
@@ -202,7 +207,16 @@ HTML·CSS·JS·데이터가 한 파일에 들어 있다. 외부 의존은 `map/w
 ## 공유 푸터 (`footer.js`·`footer.css`)
 
 - 다른 레포의 게임 페이지(gensei-pc98·suiko-web-v2·haiyuki·kaisin)도 `https://atah.io/footer.js`를 불러 `#footer`를 그린다. `footer.js`는 그릴 때마다 `#footer` 안을 통째로 바꾸므로, 페이지가 푸터 안에 직접 넣은 요소는 남지 않는다.
-- 웹 앱 설치 줄: 페이지에 `<link rel="manifest">`가 있으면 `footer.js`가 © 줄 위에 "홈 화면에 추가" 링크 줄(`#install-row`)과 iOS 안내 줄(`#install-hint`)을 넣는다. 각 레포는 manifest만 연결하고 설치 코드를 따로 두지 않는다. 스타일은 `footer.js`가 `<style>`로 넣는다(`footer.css`를 안 쓰는 페이지가 있어서). 12px, 줄 높이 1.6, `#aaa`, 마우스를 올리면 `#ccc`에 점선 밑줄이다.
+- 색은 토큰 역할로만 쓴다. 글자 `--text-muted`, 링크 `--text-secondary`, 링크 호버 `--text-primary`. 게임 그림 위에 얹히는
+  고정 푸터(`.footer-fixed`)만 한 단계씩 밝게(글자 `--text-secondary`, 링크 `--text-primary`) 둔다. #777로는 그림 위에서 읽히지 않는다.
+- 모든 줄은 줄 높이 1.5 하나로 맞추고, 묶음(설치 줄과 안내 / ©와 크레딧) 사이에만 `--space-2`를 둔다.
+- 링크는 밑줄을 항상 보인다. 이동 링크는 실선, 설치 링크처럼 누르면 동작하는 것은 점선이다. 호버 때만 밑줄을 보이면 모바일에서
+  링크인 줄 모른다.
+- 웹 앱 설치 줄: 페이지에 `<link rel="manifest">`가 있으면 `footer.js`가 © 줄 위에 "홈 화면에 추가" 링크 줄(`#install-row`)과 iOS 안내 줄(`#install-hint`)을 넣는다. 각 레포는 manifest만 연결하고 설치 코드를 따로 두지 않는다. 스타일은 `footer.js`가 `<style>`로 넣는다(`footer.css`를 안 쓰는 페이지가 있어서). 토큰이 없는 페이지를 위해 링크 색에 대체값을 둔다.
+  - 글자 크기는 푸터를 물려받고, 안내 문구만 0.85배(10px 아래로는 안 줄임)로 링크에 딸린 설명처럼 보이게 한다.
+  - 링크는 위아래 안 여백 3px을 같은 크기의 음수 바깥 여백으로 상쇄해, 줄 간격은 그대로 두고 누르는 영역만 24px로 넓힌다.
+  - 선택자는 `html #footer p#install-row`(아이디 둘·요소 둘) 세기다. haiyuki의 `#main-wrapper #footer p`(모바일 inline)는 이기고,
+    kaisin이 짧은 화면에서 설치 줄을 숨기는 `html body #footer p#install-row`에는 진다.
 - 설치 줄 표시 조건: `beforeinstallprompt`가 오면 보이고 누르면 설치 창을 띄운다(한 번 쓰면 숨김). iOS는 설치 API가 없어 항상 보이고 누르면 안내를 펼친다. 알려진 앱 내 브라우저(사용자 에이전트로 알아보는 것만)와 홈 화면 앱으로 실행 중일 때는 보이지 않는다.
 
 ## 개발 도구

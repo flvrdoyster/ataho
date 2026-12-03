@@ -38,10 +38,12 @@
 
         const style = document.createElement('style');
         style.textContent = `
-            html #footer p#install-row, html #footer p#install-hint { display: block; margin: 0 0 4px; font-size: 12px; line-height: 1.6; white-space: normal; word-break: keep-all; color: rgba(170, 170, 170, 1); }
+            html #footer p#install-row, html #footer p#install-hint { display: block; margin: 0 0 var(--space-2, 8px); font-size: inherit; line-height: 1.5; white-space: normal; word-break: keep-all; color: inherit; }
+            html #footer p#install-row:has(+ #install-hint:not([hidden])) { margin-bottom: 0; }
+            html #footer p#install-hint { font-size: max(0.85em, 10px); }
             html #footer p#install-row[hidden], html #footer p#install-hint[hidden] { display: none; }
-            #footer #install-link { color: rgba(170, 170, 170, 1); text-decoration: none; opacity: 1; pointer-events: auto; }
-            #footer #install-link:hover { color: rgba(204, 204, 204, 1); text-decoration: underline; text-decoration-style: dotted; }
+            html #footer #install-link { display: inline-block; padding: 3px 0; margin: -3px 0; color: var(--text-secondary, #aaa); text-decoration: underline dotted; text-underline-offset: 3px; opacity: 1; pointer-events: auto; }
+            html #footer #install-link:hover { color: var(--text-primary, #ccc); }
         `;
         document.head.appendChild(style);
 
