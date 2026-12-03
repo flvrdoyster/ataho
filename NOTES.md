@@ -207,6 +207,7 @@ HTML·CSS·JS·데이터가 한 파일에 들어 있다. 외부 의존은 `map/w
 ## 공유 푸터 (`footer.js`·`footer.css`)
 
 - 다른 레포의 게임 페이지(gensei-pc98·suiko-web-v2·haiyuki·kaisin)도 `https://atah.io/footer.js`를 불러 `#footer`를 그린다. `footer.js`는 그릴 때마다 `#footer` 안을 통째로 바꾸므로, 페이지가 푸터 안에 직접 넣은 요소는 남지 않는다.
+- 그 페이지들도 `https://atah.io/design-tokens.css`(`<html data-theme="dark">`)와 `footer.css`를 자기 CSS보다 먼저 불러, 푸터 글자·줄 높이·색을 이쪽에서 받는다. 각 레포 CSS의 `#footer`에는 위치·폭·여백·윗선만 남긴다. 먼저 불러야 이름이 겹치는 토큰(`--surface`·`--border`·`--link` 등)에서 그쪽 값이 이긴다.
 - 색은 토큰 역할로만 쓴다. 글자 `--text-muted`, 링크 `--text-secondary`, 링크 호버 `--text-primary`. 게임 그림 위에 얹히는
   고정 푸터(`.footer-fixed`)만 한 단계씩 밝게(글자 `--text-secondary`, 링크 `--text-primary`) 둔다. #777로는 그림 위에서 읽히지 않는다.
 - 모든 줄은 줄 높이 1.5 하나로 맞추고, 묶음(설치 줄과 안내 / ©와 크레딧) 사이에만 `--space-2`를 둔다.
