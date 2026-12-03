@@ -1,25 +1,7 @@
 window.DASHBOARD_TISTORY = {
  "firstDay": "2026-11-04",
- "lastFetch": "2026-12-01 09:05",
+ "lastFetch": "2026-12-03 10:12",
  "days": {
-  "2026-11-04": {
-   "until": "24:00",
-   "views": 10,
-   "inner": 12,
-   "domains": [
-    [
-     "www.google.com",
-     "google",
-     8
-    ],
-    [
-     "namu.wiki",
-     "etc",
-     2
-    ]
-   ],
-   "keywords": []
-  },
   "2026-11-05": {
    "until": "24:00",
    "views": 39,
@@ -558,10 +540,62 @@ window.DASHBOARD_TISTORY = {
    "keywords": []
   },
   "2026-12-01": {
-   "until": "09:05",
-   "views": 0,
-   "inner": 0,
-   "domains": [],
+   "until": "24:00",
+   "views": 5,
+   "inner": 1,
+   "domains": [
+    [
+     "pc98.atah.io",
+     "etc",
+     2
+    ],
+    [
+     "www.google.com",
+     "google",
+     2
+    ],
+    [
+     "namu.wiki",
+     "etc",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-02": {
+   "until": "24:00",
+   "views": 7,
+   "inner": 10,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     5
+    ],
+    [
+     "haiyuki.atah.io",
+     "etc",
+     1
+    ],
+    [
+     "pc98.atah.io",
+     "etc",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-03": {
+   "until": "10:12",
+   "views": 2,
+   "inner": 4,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     2
+    ]
+   ],
    "keywords": []
   }
  }
