@@ -8,9 +8,9 @@ window.DASHBOARD_DATA['blog'] = {
    "median": 2.75,
    "min": 0.0,
    "n": 28,
-   "rank": 23,
-   "value": 1.5,
-   "vsMedian": -45.45454545454545,
+   "rank": 9,
+   "value": 3.5833333333333335,
+   "vsMedian": 30.303030303030308,
    "where": "usual"
   },
   "sessions": {
@@ -20,9 +20,9 @@ window.DASHBOARD_DATA['blog'] = {
    "median": 10.0,
    "min": 1,
    "n": 28,
-   "rank": 8,
-   "value": 12,
-   "vsMedian": 20.0,
+   "rank": 6,
+   "value": 13,
+   "vsMedian": 30.0,
    "where": "usual"
   },
   "users": {
@@ -32,9 +32,9 @@ window.DASHBOARD_DATA['blog'] = {
    "median": 6.5,
    "min": 0,
    "n": 28,
-   "rank": 8,
-   "value": 10,
-   "vsMedian": 53.84615384615385,
+   "rank": 4,
+   "value": 12,
+   "vsMedian": 84.61538461538461,
    "where": "usual"
   },
   "views": {
@@ -44,20 +44,14 @@ window.DASHBOARD_DATA['blog'] = {
    "median": 17.5,
    "min": 1,
    "n": 28,
-   "rank": 17,
-   "value": 15,
-   "vsMedian": -14.285714285714285,
+   "rank": 5,
+   "value": 43,
+   "vsMedian": 145.7142857142857,
    "where": "usual"
   }
  },
  "confirmed": false,
  "daily": [
-  {
-   "date": "2026-11-06",
-   "sessions": 12,
-   "users": 8,
-   "views": 28
-  },
   {
    "date": "2026-11-07",
    "sessions": 10,
@@ -219,15 +213,15 @@ window.DASHBOARD_DATA['blog'] = {
    "sessions": 12,
    "users": 10,
    "views": 15
+  },
+  {
+   "date": "2026-12-04",
+   "sessions": 13,
+   "users": 12,
+   "views": 43
   }
  ],
  "dailyLong": [
-  {
-   "date": "2026-10-10",
-   "sessions": 13,
-   "users": 10,
-   "views": 41
-  },
   {
    "date": "2026-10-11",
    "sessions": 9,
@@ -551,368 +545,16 @@ window.DASHBOARD_DATA['blog'] = {
    "sessions": 12,
    "users": 10,
    "views": 15
+  },
+  {
+   "date": "2026-12-04",
+   "sessions": 13,
+   "users": 12,
+   "views": 43
   }
  ],
  "games": [],
  "history": {
-  "2026-11-06": {
-   "baseline": {
-    "perUser": {
-     "hi": 5.92,
-     "lo": 1.8083333333333331,
-     "max": 15.333333333333334,
-     "median": 3.3095238095238093,
-     "min": 1.5,
-     "n": 28,
-     "rank": 13,
-     "value": 3.5,
-     "vsMedian": 5.755395683453244,
-     "where": "usual"
-    },
-    "sessions": {
-     "hi": 13.0,
-     "lo": 3.0,
-     "max": 16,
-     "median": 9.0,
-     "min": 1,
-     "n": 28,
-     "rank": 5,
-     "value": 12,
-     "vsMedian": 33.33333333333333,
-     "where": "usual"
-    },
-    "users": {
-     "hi": 9.3,
-     "lo": 2.0,
-     "max": 11,
-     "median": 5.5,
-     "min": 1,
-     "n": 28,
-     "rank": 5,
-     "value": 8,
-     "vsMedian": 45.45454545454545,
-     "where": "usual"
-    },
-    "views": {
-     "hi": 39.3,
-     "lo": 4.4,
-     "max": 46,
-     "median": 22.5,
-     "min": 2,
-     "n": 28,
-     "rank": 9,
-     "value": 28,
-     "vsMedian": 24.444444444444443,
-     "where": "usual"
-    }
-   },
-   "confirmed": true,
-   "games": [],
-   "hourPattern": [
-    0.71,
-    0.32,
-    0.07,
-    0.18,
-    0.11,
-    0.14,
-    0.14,
-    0.11,
-    0.18,
-    0.14,
-    0.43,
-    0.29,
-    0.29,
-    0.43,
-    0.46,
-    0.36,
-    0.54,
-    0.43,
-    0.29,
-    0.57,
-    0.57,
-    0.89,
-    0.68,
-    0.5
-   ],
-   "insights": [
-    {
-     "text": "11.06은 평소와 크게 다른 점이 없었습니다 — 방문자도 페이지별 조회도 늘 보던 범위 안입니다.",
-     "tone": "flat"
-    }
-   ],
-   "longest": {
-    "device": "데스크톱",
-    "engagementSeconds": 18,
-    "landing": "/100",
-    "pageViews": 1,
-    "seconds": 840,
-    "source": "namu.wiki"
-   },
-   "settled": {
-    "avgDuration": 567.227012875,
-    "engagementRate": 0.5,
-    "from": "2026-10-30",
-    "longest": {
-     "date": "2026-11-02",
-     "device": "모바일",
-     "engagementSeconds": 42,
-     "landing": "/",
-     "pageViews": 5,
-     "seconds": 28777,
-     "source": "namu.wiki"
-    },
-    "sessions": 72,
-    "to": "2026-11-05"
-   },
-   "updatedAt": "2026-11-11 12:08",
-   "ydayHours": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    0,
-    1,
-    3,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    1,
-    0,
-    1
-   ],
-   "ydayPages": [
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "PC98 환세 시리즈 한글화",
-     "priorAvg": 4.0,
-     "ratio": 1.5,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 3,
-     "views": 6
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세패유기 소개",
-     "priorAvg": 0.3333333333333333,
-     "ratio": 4.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 2,
-     "views": 4
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "OYSTER BAY",
-     "priorAvg": 3.3333333333333335,
-     "ratio": 0.9,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 3,
-     "views": 3
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": true,
-     "name": "'환세패유기' 태그의 글 목록",
-     "priorAvg": 0.4074074074074074,
-     "ratio": 3.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 3
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세취호전 웹 에뮬레이터 및 개선 패치",
-     "priorAvg": 1.962962962962963,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 2
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": true,
-     "name": "'환세풍광전' 태그의 글 목록",
-     "priorAvg": 0.14814814814814814,
-     "ratio": 2.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 2
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세희담 공략",
-     "priorAvg": 1.0740740740740742,
-     "ratio": 0.9,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세패유기 웹 버전",
-     "priorAvg": 0.6666666666666666,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세희담 소개",
-     "priorAvg": 0.48148148148148145,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세풍광전 소개",
-     "priorAvg": 0.07407407407407407,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": false,
-     "name": "환세포물장 소개",
-     "priorAvg": 0.2222222222222222,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": true,
-     "name": "'기타' 카테고리의 글 목록",
-     "priorAvg": 1.8888888888888888,
-     "ratio": 0.5,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 0,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": true,
-     "name": "'환세포물장' 태그의 글 목록",
-     "priorAvg": 0.07407407407407407,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "",
-     "list": true,
-     "name": "'환세희담' 태그의 글 목록",
-     "priorAvg": 0.5925925925925926,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "",
-     "users": 1,
-     "views": 1
-    }
-   ],
-   "ydaySites": [],
-   "ydaySources": [
-    {
-     "name": "google",
-     "sessions": 7
-    },
-    {
-     "name": "namu.wiki",
-     "sessions": 3
-    },
-    {
-     "name": "직접 방문",
-     "sessions": 2
-    }
-   ],
-   "ydayUnresolved": 0,
-   "yesterday": {
-    "date": "2026-11-06",
-    "newUsers": 8,
-    "sessions": 12,
-    "users": 8,
-    "views": 28
-   }
-  },
   "2026-11-07": {
    "baseline": {
     "perUser": {
@@ -8806,7 +8448,7 @@ window.DASHBOARD_DATA['blog'] = {
      "where": "usual"
     }
    },
-   "confirmed": false,
+   "confirmed": true,
    "games": [],
    "hourPattern": [
     0.68,
@@ -8841,15 +8483,31 @@ window.DASHBOARD_DATA['blog'] = {
      "tone": "up"
     }
    ],
-   "longest": null,
+   "longest": {
+    "device": "데스크톱",
+    "engagementSeconds": 43,
+    "landing": "/129",
+    "pageViews": 4,
+    "seconds": 2747,
+    "source": "google"
+   },
    "settled": {
     "avgDuration": 90.88728421739131,
     "engagementRate": 0.32608695652173914,
     "from": "2026-11-26",
+    "longest": {
+     "date": "2026-11-28",
+     "device": "데스크톱",
+     "engagementSeconds": 55,
+     "landing": "/100",
+     "pageViews": 9,
+     "seconds": 1032,
+     "source": "pc98.atah.io"
+    },
     "sessions": 92,
     "to": "2026-12-02"
    },
-   "updatedAt": "2026-12-04 05:27",
+   "updatedAt": "2026-12-05 11:18",
    "ydayHours": [
     2,
     1,
@@ -9017,7 +8675,7 @@ window.DASHBOARD_DATA['blog'] = {
      "sessions": 1
     }
    ],
-   "ydayUnresolved": 1,
+   "ydayUnresolved": 0,
    "yesterday": {
     "date": "2026-12-03",
     "newUsers": 7,
@@ -9025,49 +8683,426 @@ window.DASHBOARD_DATA['blog'] = {
     "users": 10,
     "views": 15
    }
+  },
+  "2026-12-04": {
+   "baseline": {
+    "perUser": {
+     "hi": 7.9,
+     "lo": 1.4431818181818181,
+     "max": 16.0,
+     "median": 2.75,
+     "min": 0.0,
+     "n": 28,
+     "rank": 9,
+     "value": 3.5833333333333335,
+     "vsMedian": 30.303030303030308,
+     "where": "usual"
+    },
+    "sessions": {
+     "hi": 15.3,
+     "lo": 4.7,
+     "max": 29,
+     "median": 10.0,
+     "min": 1,
+     "n": 28,
+     "rank": 6,
+     "value": 13,
+     "vsMedian": 30.0,
+     "where": "usual"
+    },
+    "users": {
+     "hi": 12.3,
+     "lo": 2.7,
+     "max": 25,
+     "median": 6.5,
+     "min": 0,
+     "n": 28,
+     "rank": 4,
+     "value": 12,
+     "vsMedian": 84.61538461538461,
+     "where": "usual"
+    },
+    "views": {
+     "hi": 44.6,
+     "lo": 9.0,
+     "max": 67,
+     "median": 17.5,
+     "min": 1,
+     "n": 28,
+     "rank": 5,
+     "value": 43,
+     "vsMedian": 145.7142857142857,
+     "where": "usual"
+    }
+   },
+   "confirmed": false,
+   "games": [],
+   "hourPattern": [
+    0.71,
+    0.71,
+    0.25,
+    0.36,
+    0.21,
+    0.21,
+    0.29,
+    0.25,
+    0.32,
+    0.43,
+    0.32,
+    0.18,
+    0.25,
+    0.32,
+    0.57,
+    0.36,
+    0.57,
+    0.43,
+    0.75,
+    0.71,
+    0.68,
+    0.64,
+    0.68,
+    0.68
+   ],
+   "insights": [
+    {
+     "text": "OYSTER BAY가 어제 13회 — 평소 하루 3.8회 보던 페이지라 **3.4배**로 뛰었습니다.",
+     "tone": "up"
+    }
+   ],
+   "longest": {
+    "device": "데스크톱",
+    "engagementSeconds": 362,
+    "landing": "/131",
+    "pageViews": 5,
+    "seconds": 1564,
+    "source": "pc98.atah.io"
+   },
+   "settled": {
+    "avgDuration": 128.91891267741934,
+    "engagementRate": 0.2903225806451613,
+    "from": "2026-11-27",
+    "sessions": 93,
+    "to": "2026-12-03"
+   },
+   "updatedAt": "2026-12-05 11:18",
+   "ydayHours": [
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1
+   ],
+   "ydayPages": [
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "OYSTER BAY",
+     "priorAvg": 3.814814814814815,
+     "ratio": 3.4,
+     "rising": null,
+     "section": "",
+     "spike": true,
+     "title": "",
+     "users": 6,
+     "views": 13
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세취호전 웹 에뮬레이터 및 개선 패치",
+     "priorAvg": 1.0740740740740742,
+     "ratio": 3.7,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 2,
+     "views": 4
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세 시리즈 캐릭터 설명 모음 (from 환세희담 매뉴얼, 일본판 DS 등)",
+     "priorAvg": 0.7407407407407407,
+     "ratio": 3.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 2,
+     "views": 3
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "PC98 환세 시리즈 한글화",
+     "priorAvg": 2.962962962962963,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 2,
+     "views": 3
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세취호전 스태프 인터뷰 (from 일본판 DS 14호)",
+     "priorAvg": 0.1111111111111111,
+     "ratio": 3.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 3
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세희담 소개",
+     "priorAvg": 0.5555555555555556,
+     "ratio": 3.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 3
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "지도로 보는 환세 시리즈 세계관",
+     "priorAvg": 0.7407407407407407,
+     "ratio": 3.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 3
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세풍광전 소개",
+     "priorAvg": 1.5185185185185186,
+     "ratio": 2.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 3
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세패유기 웹 버전",
+     "priorAvg": 0.37037037037037035,
+     "ratio": 2.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 2,
+     "views": 2
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세희담 공략",
+     "priorAvg": 0.7777777777777778,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 0,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세포물장 스태프 인터뷰 (from 일본판 DS 10호)",
+     "priorAvg": 0.037037037037037035,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세쾌도전 공략",
+     "priorAvg": 0.14814814814814814,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세패유기 소개",
+     "priorAvg": 0.18518518518518517,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세포물장 공략",
+     "priorAvg": 0.3333333333333333,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "",
+     "list": false,
+     "name": "환세포물장 소개",
+     "priorAvg": 0.2222222222222222,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "",
+     "users": 1,
+     "views": 1
+    }
+   ],
+   "ydaySites": [],
+   "ydaySources": [
+    {
+     "name": "직접 방문",
+     "sessions": 5
+    },
+    {
+     "name": "google",
+     "sessions": 4
+    },
+    {
+     "name": "pc98.atah.io",
+     "sessions": 2
+    },
+    {
+     "name": "haiyuki.atah.io",
+     "sessions": 1
+    },
+    {
+     "name": "namu.wiki",
+     "sessions": 1
+    }
+   ],
+   "ydayUnresolved": 0,
+   "yesterday": {
+    "date": "2026-12-04",
+    "newUsers": 11,
+    "sessions": 13,
+    "users": 12,
+    "views": 43
+   }
   }
  },
  "hourPattern": [
-  0.68,
-  0.68,
+  0.71,
+  0.71,
   0.25,
-  0.29,
-  0.21,
-  0.21,
-  0.32,
-  0.25,
-  0.29,
-  0.43,
   0.36,
+  0.21,
+  0.21,
   0.29,
-  0.18,
+  0.25,
   0.32,
-  0.54,
-  0.39,
+  0.43,
+  0.32,
+  0.18,
+  0.25,
+  0.32,
   0.57,
-  0.46,
-  0.79,
+  0.36,
+  0.57,
+  0.43,
   0.75,
-  0.61,
+  0.71,
+  0.68,
   0.64,
   0.68,
   0.68
  ],
  "insights": [
   {
-   "span": "week",
-   "text": "환세희담 공략은 하루 평균 **2.0회**로 늘었습니다(그 전 21일 하루 0.4회).",
+   "text": "OYSTER BAY가 어제 13회 — 평소 하루 3.8회 보던 페이지라 **3.4배**로 뛰었습니다.",
    "tone": "up"
   }
  ],
- "longest": null,
+ "longest": {
+  "device": "데스크톱",
+  "engagementSeconds": 362,
+  "landing": "/131",
+  "pageViews": 5,
+  "seconds": 1564,
+  "source": "pc98.atah.io"
+ },
  "meta": {
   "key": "blog",
   "label": "블로그",
   "propertyId": "549191220",
   "settledDays": 7,
   "trendDays": 28,
-  "updatedAt": "2026-12-04 05:27"
+  "updatedAt": "2026-12-05 11:18"
  },
  "months": [
   {
@@ -9099,41 +9134,31 @@ window.DASHBOARD_DATA['blog'] = {
    "views": 24.0
   },
   {
-   "days": 3,
+   "days": 4,
    "month": "2026-12",
    "partial": true,
-   "users": 9.7,
-   "views": 17.3
+   "users": 10.2,
+   "views": 23.8
   }
  ],
  "settled": {
-  "avgDuration": 90.88728421739131,
-  "engagementRate": 0.32608695652173914,
-  "from": "2026-11-26",
-  "sessions": 92,
-  "to": "2026-12-02"
+  "avgDuration": 128.91891267741934,
+  "engagementRate": 0.2903225806451613,
+  "from": "2026-11-27",
+  "sessions": 93,
+  "to": "2026-12-03"
  },
  "weekCompare": {
-  "prevUsers": 10.4,
-  "prevViews": 22.9,
+  "prevUsers": 11.6,
+  "prevViews": 23.4,
   "users": 10.7,
-  "views": 23.0
+  "views": 26.7
  },
  "ydayHours": [
+  1,
+  1,
+  0,
   2,
-  1,
-  1,
-  1,
-  0,
-  0,
-  0,
-  1,
-  0,
-  3,
-  0,
-  0,
-  1,
-  0,
   0,
   0,
   0,
@@ -9143,7 +9168,17 @@ window.DASHBOARD_DATA['blog'] = {
   0,
   0,
   2,
-  0
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  2,
+  1,
+  0,
+  1
  ],
  "ydayPages": [
   {
@@ -9151,27 +9186,37 @@ window.DASHBOARD_DATA['blog'] = {
    "host": "",
    "list": false,
    "name": "OYSTER BAY",
-   "priorAvg": 3.7777777777777777,
-   "ratio": 1.1,
+   "priorAvg": 3.814814814814815,
+   "ratio": 3.4,
+   "rising": null,
+   "section": "",
+   "spike": true,
+   "title": "",
+   "users": 6,
+   "views": 13
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세취호전 웹 에뮬레이터 및 개선 패치",
+   "priorAvg": 1.0740740740740742,
+   "ratio": 3.7,
    "rising": null,
    "section": "",
    "spike": false,
    "title": "",
-   "users": 4,
+   "users": 2,
    "views": 4
   },
   {
    "fresh": null,
    "host": "",
    "list": false,
-   "name": "환세희담 공략",
-   "priorAvg": 0.7037037037037037,
+   "name": "환세 시리즈 캐릭터 설명 모음 (from 환세희담 매뉴얼, 일본판 DS 등)",
+   "priorAvg": 0.7407407407407407,
    "ratio": 3.0,
-   "rising": {
-    "avg7": 2.0,
-    "before": 0.4,
-    "beforeDays": 21
-   },
+   "rising": null,
    "section": "",
    "spike": false,
    "title": "",
@@ -9183,28 +9228,28 @@ window.DASHBOARD_DATA['blog'] = {
    "host": "",
    "list": false,
    "name": "PC98 환세 시리즈 한글화",
-   "priorAvg": 3.111111111111111,
-   "ratio": 0.6,
+   "priorAvg": 2.962962962962963,
+   "ratio": 1.0,
    "rising": null,
    "section": "",
    "spike": false,
    "title": "",
    "users": 2,
-   "views": 2
+   "views": 3
   },
   {
    "fresh": null,
    "host": "",
    "list": false,
-   "name": "환세취호전 웹 에뮬레이터 및 개선 패치",
-   "priorAvg": 1.0740740740740742,
-   "ratio": 1.9,
+   "name": "환세취호전 스태프 인터뷰 (from 일본판 DS 14호)",
+   "priorAvg": 0.1111111111111111,
+   "ratio": 3.0,
    "rising": null,
    "section": "",
    "spike": false,
    "title": "",
-   "users": 2,
-   "views": 2
+   "users": 1,
+   "views": 3
   },
   {
    "fresh": null,
@@ -9212,21 +9257,63 @@ window.DASHBOARD_DATA['blog'] = {
    "list": false,
    "name": "환세희담 소개",
    "priorAvg": 0.5555555555555556,
-   "ratio": 1.0,
+   "ratio": 3.0,
    "rising": null,
    "section": "",
    "spike": false,
    "title": "",
    "users": 1,
-   "views": 1
+   "views": 3
   },
   {
    "fresh": null,
    "host": "",
-   "list": true,
-   "name": "'기타' 카테고리의 글 목록",
-   "priorAvg": 2.3703703703703702,
-   "ratio": 0.4,
+   "list": false,
+   "name": "지도로 보는 환세 시리즈 세계관",
+   "priorAvg": 0.7407407407407407,
+   "ratio": 3.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "",
+   "users": 1,
+   "views": 3
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세풍광전 소개",
+   "priorAvg": 1.5185185185185186,
+   "ratio": 2.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "",
+   "users": 1,
+   "views": 3
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세패유기 웹 버전",
+   "priorAvg": 0.37037037037037035,
+   "ratio": 2.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "",
+   "users": 2,
+   "views": 2
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세희담 공략",
+   "priorAvg": 0.7777777777777778,
+   "ratio": 1.0,
    "rising": null,
    "section": "",
    "spike": false,
@@ -9237,8 +9324,8 @@ window.DASHBOARD_DATA['blog'] = {
   {
    "fresh": null,
    "host": "",
-   "list": true,
-   "name": "'플레이' 카테고리의 글 목록",
+   "list": false,
+   "name": "환세포물장 스태프 인터뷰 (from 일본판 DS 10호)",
    "priorAvg": 0.037037037037037035,
    "ratio": 1.0,
    "rising": null,
@@ -9251,9 +9338,51 @@ window.DASHBOARD_DATA['blog'] = {
   {
    "fresh": null,
    "host": "",
-   "list": true,
-   "name": "'환세희담' 태그의 글 목록",
-   "priorAvg": 0.9629629629629629,
+   "list": false,
+   "name": "환세쾌도전 공략",
+   "priorAvg": 0.14814814814814814,
+   "ratio": 1.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "",
+   "users": 1,
+   "views": 1
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세패유기 소개",
+   "priorAvg": 0.18518518518518517,
+   "ratio": 1.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "",
+   "users": 1,
+   "views": 1
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세포물장 공략",
+   "priorAvg": 0.3333333333333333,
+   "ratio": 1.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "",
+   "users": 1,
+   "views": 1
+  },
+  {
+   "fresh": null,
+   "host": "",
+   "list": false,
+   "name": "환세포물장 소개",
+   "priorAvg": 0.2222222222222222,
    "ratio": 1.0,
    "rising": null,
    "section": "",
@@ -9274,24 +9403,24 @@ window.DASHBOARD_DATA['blog'] = {
    "sessions": 4
   },
   {
-   "name": "chatgpt.com",
+   "name": "pc98.atah.io",
+   "sessions": 2
+  },
+  {
+   "name": "haiyuki.atah.io",
    "sessions": 1
   },
   {
    "name": "namu.wiki",
    "sessions": 1
-  },
-  {
-   "name": "pc98.atah.io",
-   "sessions": 1
   }
  ],
- "ydayUnresolved": 1,
+ "ydayUnresolved": 0,
  "yesterday": {
-  "date": "2026-12-03",
-  "newUsers": 7,
-  "sessions": 12,
-  "users": 10,
-  "views": 15
+  "date": "2026-12-04",
+  "newUsers": 11,
+  "sessions": 13,
+  "users": 12,
+  "views": 43
  }
 };
