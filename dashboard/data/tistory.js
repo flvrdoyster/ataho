@@ -1,76 +1,7 @@
 window.DASHBOARD_TISTORY = {
  "firstDay": "2026-11-04",
- "lastFetch": "2026-12-03 10:12",
+ "lastFetch": "2026-12-06 18:32",
  "days": {
-  "2026-11-05": {
-   "until": "24:00",
-   "views": 39,
-   "inner": 34,
-   "domains": [
-    [
-     "www.google.com",
-     "google",
-     24
-    ],
-    [
-     "namu.wiki",
-     "etc",
-     9
-    ],
-    [
-     "pc98.atah.io",
-     "etc",
-     6
-    ]
-   ],
-   "keywords": []
-  },
-  "2026-11-06": {
-   "until": "24:00",
-   "views": 10,
-   "inner": 29,
-   "domains": [
-    [
-     "namu.wiki",
-     "etc",
-     4
-    ],
-    [
-     "www.google.com",
-     "google",
-     4
-    ],
-    [
-     "m.search.naver.com",
-     "naver",
-     2
-    ]
-   ],
-   "keywords": []
-  },
-  "2026-11-07": {
-   "until": "24:00",
-   "views": 9,
-   "inner": 46,
-   "domains": [
-    [
-     "pc98.atah.io",
-     "etc",
-     5
-    ],
-    [
-     "www.google.com",
-     "google",
-     3
-    ],
-    [
-     "haiyuki.atah.io",
-     "etc",
-     1
-    ]
-   ],
-   "keywords": []
-  },
   "2026-11-08": {
    "until": "24:00",
    "views": 3,
@@ -594,6 +525,80 @@ window.DASHBOARD_TISTORY = {
      "www.google.com",
      "google",
      2
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-04": {
+   "until": "24:00",
+   "views": 14,
+   "inner": 21,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     7
+    ],
+    [
+     "pc98.atah.io",
+     "etc",
+     4
+    ],
+    [
+     "namu.wiki",
+     "etc",
+     2
+    ],
+    [
+     "haiyuki.atah.io",
+     "etc",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-05": {
+   "until": "24:00",
+   "views": 4,
+   "inner": 20,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     3
+    ],
+    [
+     "haiyuki.atah.io",
+     "etc",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-06": {
+   "until": "18:32",
+   "views": 11,
+   "inner": 4,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     7
+    ],
+    [
+     "namu.wiki",
+     "etc",
+     2
+    ],
+    [
+     "lamirunus.tistory.com",
+     "tistory",
+     1
+    ],
+    [
+     "pc98.atah.io",
+     "etc",
+     1
     ]
    ],
    "keywords": []
