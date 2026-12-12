@@ -1,83 +1,7 @@
 window.DASHBOARD_TISTORY = {
  "firstDay": "2026-11-04",
- "lastFetch": "2026-12-06 18:32",
+ "lastFetch": "2026-12-12 19:35",
  "days": {
-  "2026-11-08": {
-   "until": "24:00",
-   "views": 3,
-   "inner": 1,
-   "domains": [
-    [
-     "com.google.android.googlequicksearchbox",
-     "google",
-     1
-    ],
-    [
-     "lamirunus.tistory.com",
-     "tistory",
-     1
-    ],
-    [
-     "www.google.com",
-     "google",
-     1
-    ]
-   ],
-   "keywords": []
-  },
-  "2026-11-09": {
-   "until": "24:00",
-   "views": 4,
-   "inner": 23,
-   "domains": [
-    [
-     "www.google.com",
-     "google",
-     2
-    ],
-    [
-     "jfri13.tistory.com",
-     "tistory",
-     1
-    ],
-    [
-     "namu.wiki",
-     "etc",
-     1
-    ]
-   ],
-   "keywords": []
-  },
-  "2026-11-10": {
-   "until": "24:00",
-   "views": 5,
-   "inner": 36,
-   "domains": [
-    [
-     "namu.wiki",
-     "etc",
-     2
-    ],
-    [
-     "pc98.atah.io",
-     "etc",
-     2
-    ],
-    [
-     "jfri13.tistory.com",
-     "tistory",
-     1
-    ]
-   ],
-   "keywords": []
-  },
-  "2026-11-11": {
-   "until": "24:00",
-   "views": 0,
-   "inner": 2,
-   "domains": [],
-   "keywords": []
-  },
   "2026-11-12": {
    "until": "24:00",
    "views": 1,
@@ -599,6 +523,78 @@ window.DASHBOARD_TISTORY = {
      "pc98.atah.io",
      "etc",
      1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-09": {
+   "until": "24:00",
+   "views": 4,
+   "inner": 9,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     3
+    ],
+    [
+     "suiko.atah.io",
+     "etc",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-10": {
+   "until": "24:00",
+   "views": 12,
+   "inner": 15,
+   "domains": [
+    [
+     "haiyuki.atah.io",
+     "etc",
+     4
+    ],
+    [
+     "www.google.com",
+     "google",
+     4
+    ],
+    [
+     "namu.wiki",
+     "etc",
+     2
+    ],
+    [
+     "pc98.atah.io",
+     "etc",
+     2
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-11": {
+   "until": "24:00",
+   "views": 1,
+   "inner": 2,
+   "domains": [
+    [
+     "www.google.com",
+     "google",
+     1
+    ]
+   ],
+   "keywords": []
+  },
+  "2026-12-12": {
+   "until": "19:35",
+   "views": 2,
+   "inner": 5,
+   "domains": [
+    [
+     "namu.wiki",
+     "etc",
+     2
     ]
    ],
    "keywords": []
