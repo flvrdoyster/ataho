@@ -3,39 +3,39 @@ window.DASHBOARD_DATA['ga4'] = {
  "baseline": {
   "perUser": {
    "hi": 5.035294117647059,
-   "lo": 2.2026666666666666,
+   "lo": 2.2623376623376625,
    "max": 6.545454545454546,
    "median": 3.358974358974359,
    "min": 1.4,
    "n": 28,
-   "rank": 24,
-   "value": 2.272727272727273,
-   "vsMedian": -32.33865371269951,
+   "rank": 23,
+   "value": 2.533333333333333,
+   "vsMedian": -24.58015267175573,
    "where": "usual"
   },
   "sessions": {
    "hi": 40.3,
-   "lo": 23.1,
+   "lo": 21.0,
    "max": 60,
-   "median": 32.0,
+   "median": 30.5,
    "min": 15,
    "n": 28,
-   "rank": 26,
+   "rank": 25,
    "value": 21,
-   "vsMedian": -34.375,
-   "where": "low"
+   "vsMedian": -31.147540983606557,
+   "where": "usual"
   },
   "users": {
-   "hi": 25.0,
+   "hi": 24.3,
    "lo": 12.4,
    "max": 43,
    "median": 18.0,
    "min": 10,
    "n": 28,
-   "rank": 26,
-   "value": 11,
-   "vsMedian": -38.88888888888889,
-   "where": "low"
+   "rank": 20,
+   "value": 15,
+   "vsMedian": -16.666666666666664,
+   "where": "usual"
   },
   "views": {
    "hi": 97.5,
@@ -44,20 +44,14 @@ window.DASHBOARD_DATA['ga4'] = {
    "median": 61.5,
    "min": 14,
    "n": 28,
-   "rank": 27,
-   "value": 25,
-   "vsMedian": -59.34959349593496,
-   "where": "low"
+   "rank": 24,
+   "value": 38,
+   "vsMedian": -38.21138211382114,
+   "where": "usual"
   }
  },
  "confirmed": false,
  "daily": [
-  {
-   "date": "2026-11-19",
-   "sessions": 38,
-   "users": 25,
-   "views": 53
-  },
   {
    "date": "2026-11-20",
    "sessions": 15,
@@ -219,15 +213,15 @@ window.DASHBOARD_DATA['ga4'] = {
    "sessions": 21,
    "users": 11,
    "views": 25
+  },
+  {
+   "date": "2026-12-17",
+   "sessions": 21,
+   "users": 15,
+   "views": 38
   }
  ],
  "dailyLong": [
-  {
-   "date": "2026-10-23",
-   "sessions": 31,
-   "users": 12,
-   "views": 38
-  },
   {
    "date": "2026-10-24",
    "sessions": 26,
@@ -551,42 +545,48 @@ window.DASHBOARD_DATA['ga4'] = {
    "sessions": 21,
    "users": 11,
    "views": 25
+  },
+  {
+   "date": "2026-12-17",
+   "sessions": 21,
+   "users": 15,
+   "views": 38
   }
  ],
  "games": [
   {
    "game": "환세취호전",
    "longest": {
-    "minutes": 60,
+    "minutes": 120,
     "users": 2
    },
-   "restore": 3,
-   "save": 6,
-   "start": 6,
+   "restore": 4,
+   "save": 4,
+   "start": 8,
    "week": {
     "longest": {
      "minutes": 120,
-     "users": 7
+     "users": 6
     },
-    "restore": 19,
-    "save": 35,
-    "start": 55
+    "restore": 18,
+    "save": 30,
+    "start": 54
    }
   },
   {
    "game": "환세풍광전",
    "longest": null,
-   "restore": 0,
+   "restore": 1,
    "save": 0,
-   "start": 0,
+   "start": 2,
    "week": {
     "longest": {
      "minutes": 60,
      "users": 1
     },
-    "restore": 1,
-    "save": 5,
-    "start": 9
+    "restore": 2,
+    "save": 4,
+    "start": 10
    }
   },
   {
@@ -594,7 +594,7 @@ window.DASHBOARD_DATA['ga4'] = {
    "longest": null,
    "restore": 0,
    "save": 0,
-   "start": 0,
+   "start": 1,
    "week": {
     "longest": {
      "minutes": 30,
@@ -603,6 +603,19 @@ window.DASHBOARD_DATA['ga4'] = {
     "restore": 1,
     "save": 3,
     "start": 9
+   }
+  },
+  {
+   "game": "환세희담 오프닝",
+   "longest": null,
+   "restore": 0,
+   "save": 0,
+   "start": 1,
+   "week": {
+    "longest": null,
+    "restore": 0,
+    "save": 0,
+    "start": 1
    }
   },
   {
@@ -618,7 +631,7 @@ window.DASHBOARD_DATA['ga4'] = {
     },
     "restore": 0,
     "save": 0,
-    "start": 6
+    "start": 5
    }
   },
   {
@@ -628,33 +641,14 @@ window.DASHBOARD_DATA['ga4'] = {
    "save": 0,
    "start": 0,
    "week": {
-    "longest": {
-     "minutes": 120,
-     "users": 1
-    },
+    "longest": null,
     "restore": 0,
-    "save": 1,
-    "start": 2
+    "save": 0,
+    "start": 1
    }
   },
   {
    "game": "환세쾌진극",
-   "longest": null,
-   "restore": 0,
-   "save": 0,
-   "start": 0,
-   "week": {
-    "longest": {
-     "minutes": 15,
-     "users": 1
-    },
-    "restore": 0,
-    "save": 0,
-    "start": 2
-   }
-  },
-  {
-   "game": "환세쾌도전",
    "longest": null,
    "restore": 0,
    "save": 0,
@@ -668,477 +662,6 @@ window.DASHBOARD_DATA['ga4'] = {
   }
  ],
  "history": {
-  "2026-11-19": {
-   "baseline": {
-    "perUser": {
-     "hi": 4.1066666666666665,
-     "lo": 1.8755555555555556,
-     "max": 6.375,
-     "median": 2.7222222222222223,
-     "min": 1.3529411764705883,
-     "n": 28,
-     "rank": 24,
-     "value": 2.12,
-     "vsMedian": -22.122448979591837,
-     "where": "usual"
-    },
-    "sessions": {
-     "hi": 40.3,
-     "lo": 21.0,
-     "max": 64,
-     "median": 26.0,
-     "min": 18,
-     "n": 28,
-     "rank": 5,
-     "value": 38,
-     "vsMedian": 46.15384615384615,
-     "where": "usual"
-    },
-    "users": {
-     "hi": 26.3,
-     "lo": 13.4,
-     "max": 39,
-     "median": 16.0,
-     "min": 10,
-     "n": 28,
-     "rank": 5,
-     "value": 25,
-     "vsMedian": 56.25,
-     "where": "usual"
-    },
-    "views": {
-     "hi": 91.4,
-     "lo": 31.8,
-     "max": 126,
-     "median": 49.5,
-     "min": 23,
-     "n": 28,
-     "rank": 13,
-     "value": 53,
-     "vsMedian": 7.07070707070707,
-     "where": "usual"
-    }
-   },
-   "confirmed": true,
-   "games": [
-    {
-     "game": "환세취호전",
-     "longest": {
-      "minutes": 120,
-      "users": 1
-     },
-     "restore": 3,
-     "save": 5,
-     "start": 9,
-     "week": {
-      "longest": {
-       "minutes": 120,
-       "users": 1
-      },
-      "restore": 7,
-      "save": 13,
-      "start": 35
-     }
-    },
-    {
-     "game": "환세희담",
-     "longest": {
-      "minutes": 15,
-      "users": 1
-     },
-     "restore": 0,
-     "save": 1,
-     "start": 3,
-     "week": {
-      "longest": {
-       "minutes": 30,
-       "users": 1
-      },
-      "restore": 3,
-      "save": 5,
-      "start": 16
-     }
-    },
-    {
-     "game": "환세풍광전",
-     "longest": null,
-     "restore": 0,
-     "save": 0,
-     "start": 1,
-     "week": {
-      "longest": {
-       "minutes": 30,
-       "users": 1
-      },
-      "restore": 1,
-      "save": 2,
-      "start": 9
-     }
-    },
-    {
-     "game": "환세포물장",
-     "longest": null,
-     "restore": 0,
-     "save": 0,
-     "start": 1,
-     "week": {
-      "longest": null,
-      "restore": 1,
-      "save": 1,
-      "start": 4
-     }
-    },
-    {
-     "game": "환세패유기",
-     "longest": null,
-     "restore": 0,
-     "save": 0,
-     "start": 1,
-     "week": {
-      "longest": null,
-      "restore": 0,
-      "save": 0,
-      "start": 4
-     }
-    },
-    {
-     "game": "환세쾌진극",
-     "longest": null,
-     "restore": 0,
-     "save": 0,
-     "start": 1,
-     "week": {
-      "longest": {
-       "minutes": 15,
-       "users": 1
-      },
-      "restore": 0,
-      "save": 0,
-      "start": 2
-     }
-    },
-    {
-     "game": "환세희담 오프닝",
-     "longest": null,
-     "restore": 0,
-     "save": 0,
-     "start": 0,
-     "week": {
-      "longest": null,
-      "restore": 0,
-      "save": 0,
-      "start": 4
-     }
-    },
-    {
-     "game": "환세쾌도전",
-     "longest": null,
-     "restore": 0,
-     "save": 0,
-     "start": 0,
-     "week": {
-      "longest": null,
-      "restore": 0,
-      "save": 0,
-      "start": 1
-     }
-    }
-   ],
-   "hourPattern": [
-    1.57,
-    1.07,
-    0.5,
-    0.68,
-    0.21,
-    0.18,
-    0.25,
-    0.54,
-    0.75,
-    2.11,
-    1.86,
-    2.29,
-    1.36,
-    2.04,
-    1.93,
-    1.75,
-    1.64,
-    1.96,
-    1.61,
-    1.82,
-    1.79,
-    2.11,
-    1.75,
-    2.07
-   ],
-   "insights": [
-    {
-     "text": "11.19은 평소와 크게 다른 점이 없었습니다 — 방문자도 페이지별 조회도 늘 보던 범위 안입니다.",
-     "tone": "flat"
-    }
-   ],
-   "longest": null,
-   "settled": {
-    "avgDuration": 417.4837613850933,
-    "engagementRate": 0.43478260869565216,
-    "from": "2026-11-12",
-    "longest": {
-     "date": "2026-11-16",
-     "device": "데스크톱",
-     "engagementSeconds": 3213,
-     "landing": "/kitan.html",
-     "pageViews": 3,
-     "seconds": 3429,
-     "source": "namu.wiki"
-    },
-    "sessions": 161,
-    "to": "2026-11-18"
-   },
-   "updatedAt": "2026-11-21 10:08",
-   "ydayHours": [
-    2,
-    1,
-    1,
-    4,
-    2,
-    2,
-    1,
-    0,
-    1,
-    1,
-    2,
-    1,
-    1,
-    3,
-    1,
-    0,
-    2,
-    3,
-    2,
-    2,
-    0,
-    4,
-    2,
-    3
-   ],
-   "ydayPages": [
-    {
-     "fresh": null,
-     "host": "suiko.atah.io",
-     "name": "/kr.html",
-     "priorAvg": 17.666666666666668,
-     "ratio": 1.2,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세취호전",
-     "users": 13,
-     "views": 22
-    },
-    {
-     "fresh": null,
-     "host": "pc98.atah.io",
-     "name": "/",
-     "priorAvg": 5.666666666666667,
-     "ratio": 1.2,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "PC-98 환세 시리즈 웹 에뮬레이터",
-     "users": 3,
-     "views": 7
-    },
-    {
-     "fresh": null,
-     "host": "suiko.atah.io",
-     "name": "/patch.html",
-     "priorAvg": 2.6296296296296298,
-     "ratio": 1.9,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세취호전 한국어판 개선 패치",
-     "users": 3,
-     "views": 5
-    },
-    {
-     "fresh": null,
-     "host": "pc98.atah.io",
-     "name": "/kitan.html",
-     "priorAvg": 3.2222222222222223,
-     "ratio": 1.2,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세희담",
-     "users": 4,
-     "views": 4
-    },
-    {
-     "fresh": null,
-     "host": "atah.io",
-     "name": "/",
-     "priorAvg": 4.888888888888889,
-     "ratio": 0.6,
-     "rising": null,
-     "section": "메인 (아타호의 거처)",
-     "spike": false,
-     "title": "아타호의 거처",
-     "users": 3,
-     "views": 3
-    },
-    {
-     "fresh": null,
-     "host": "haiyuki.atah.io",
-     "name": "/",
-     "priorAvg": 4.777777777777778,
-     "ratio": 0.6,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세패유기 웹 버전",
-     "users": 2,
-     "views": 3
-    },
-    {
-     "fresh": null,
-     "host": "kaisin.atah.io",
-     "name": "/",
-     "priorAvg": 0.8888888888888888,
-     "ratio": 3.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세쾌진극 웹 버전",
-     "users": 3,
-     "views": 3
-    },
-    {
-     "fresh": null,
-     "host": "atah.io",
-     "name": "/viewer/ani.html",
-     "priorAvg": 0.14814814814814814,
-     "ratio": 2.0,
-     "rising": null,
-     "section": "장면 뷰어",
-     "spike": false,
-     "title": "환세 시리즈 부분 컷",
-     "users": 1,
-     "views": 2
-    },
-    {
-     "fresh": null,
-     "host": "atah.io",
-     "name": "/kitan_manual/",
-     "priorAvg": 0.4444444444444444,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세희담 취급설명서",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "atah.io",
-     "name": "/viewer/scene.html",
-     "priorAvg": 0.2222222222222222,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "장면 뷰어",
-     "spike": false,
-     "title": "장면 뷰어",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "pc98.atah.io",
-     "name": "/hukyou.html",
-     "priorAvg": 2.7037037037037037,
-     "ratio": 0.4,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세풍광전",
-     "users": 1,
-     "views": 1
-    },
-    {
-     "fresh": null,
-     "host": "pc98.atah.io",
-     "name": "/torimono.html",
-     "priorAvg": 0.8518518518518519,
-     "ratio": 1.0,
-     "rising": null,
-     "section": "",
-     "spike": false,
-     "title": "환세포물장",
-     "users": 1,
-     "views": 1
-    }
-   ],
-   "ydaySites": [
-    {
-     "name": "suiko.atah.io",
-     "views": 27
-    },
-    {
-     "name": "pc98.atah.io",
-     "views": 13
-    },
-    {
-     "name": "atah.io",
-     "views": 7
-    },
-    {
-     "name": "haiyuki.atah.io",
-     "views": 3
-    },
-    {
-     "name": "kaisin.atah.io",
-     "views": 3
-    }
-   ],
-   "ydaySources": [
-    {
-     "name": "직접 방문",
-     "sessions": 18
-    },
-    {
-     "name": "namu.wiki",
-     "sessions": 13
-    },
-    {
-     "name": "google",
-     "sessions": 2
-    },
-    {
-     "name": "naver",
-     "sessions": 2
-    },
-    {
-     "name": "bbs.ruliweb.com",
-     "sessions": 1
-    },
-    {
-     "name": "cafe.naver.com",
-     "sessions": 1
-    },
-    {
-     "name": "github.com",
-     "sessions": 1
-    }
-   ],
-   "ydayUnresolved": 0,
-   "yesterday": {
-    "date": "2026-11-19",
-    "newUsers": 19,
-    "sessions": 38,
-    "users": 25,
-    "views": 53
-   }
-  },
   "2026-11-20": {
    "baseline": {
     "perUser": {
@@ -13241,7 +12764,7 @@ window.DASHBOARD_DATA['ga4'] = {
      "where": "low"
     }
    },
-   "confirmed": false,
+   "confirmed": true,
    "games": [
     {
      "game": "환세취호전",
@@ -13257,9 +12780,9 @@ window.DASHBOARD_DATA['ga4'] = {
        "minutes": 120,
        "users": 7
       },
-      "restore": 19,
-      "save": 35,
-      "start": 55
+      "restore": 17,
+      "save": 33,
+      "start": 52
      }
     },
     {
@@ -13384,7 +12907,7 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "insights": [
     {
-     "text": "어제 페이지별 조회는 늘 보던 범위 안입니다.",
+     "text": "12.16 페이지별 조회는 늘 보던 범위 안입니다.",
      "tone": "flat"
     },
     {
@@ -13396,13 +12919,14 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 986.8207270698689,
+    "avgDuration": 986.8207270698691,
     "engagementRate": 0.6506550218340611,
     "from": "2026-12-09",
+    "longest": null,
     "sessions": 229,
     "to": "2026-12-15"
    },
-   "updatedAt": "2026-12-17 10:18",
+   "updatedAt": "2026-12-18 08:23",
    "ydayHours": [
     1,
     1,
@@ -13532,7 +13056,7 @@ window.DASHBOARD_DATA['ga4'] = {
      "sessions": 1
     }
    ],
-   "ydayUnresolved": 7,
+   "ydayUnresolved": 0,
    "yesterday": {
     "date": "2026-12-16",
     "newUsers": 7,
@@ -13540,44 +13064,420 @@ window.DASHBOARD_DATA['ga4'] = {
     "users": 11,
     "views": 25
    }
+  },
+  "2026-12-17": {
+   "baseline": {
+    "perUser": {
+     "hi": 5.035294117647059,
+     "lo": 2.2623376623376625,
+     "max": 6.545454545454546,
+     "median": 3.358974358974359,
+     "min": 1.4,
+     "n": 28,
+     "rank": 23,
+     "value": 2.533333333333333,
+     "vsMedian": -24.58015267175573,
+     "where": "usual"
+    },
+    "sessions": {
+     "hi": 40.3,
+     "lo": 21.0,
+     "max": 60,
+     "median": 30.5,
+     "min": 15,
+     "n": 28,
+     "rank": 25,
+     "value": 21,
+     "vsMedian": -31.147540983606557,
+     "where": "usual"
+    },
+    "users": {
+     "hi": 24.3,
+     "lo": 12.4,
+     "max": 43,
+     "median": 18.0,
+     "min": 10,
+     "n": 28,
+     "rank": 20,
+     "value": 15,
+     "vsMedian": -16.666666666666664,
+     "where": "usual"
+    },
+    "views": {
+     "hi": 97.5,
+     "lo": 27.4,
+     "max": 144,
+     "median": 61.5,
+     "min": 14,
+     "n": 28,
+     "rank": 24,
+     "value": 38,
+     "vsMedian": -38.21138211382114,
+     "where": "usual"
+    }
+   },
+   "confirmed": false,
+   "games": [
+    {
+     "game": "환세취호전",
+     "longest": {
+      "minutes": 120,
+      "users": 2
+     },
+     "restore": 4,
+     "save": 4,
+     "start": 8,
+     "week": {
+      "longest": {
+       "minutes": 120,
+       "users": 6
+      },
+      "restore": 18,
+      "save": 30,
+      "start": 54
+     }
+    },
+    {
+     "game": "환세풍광전",
+     "longest": null,
+     "restore": 1,
+     "save": 0,
+     "start": 2,
+     "week": {
+      "longest": {
+       "minutes": 60,
+       "users": 1
+      },
+      "restore": 2,
+      "save": 4,
+      "start": 10
+     }
+    },
+    {
+     "game": "환세희담",
+     "longest": null,
+     "restore": 0,
+     "save": 0,
+     "start": 1,
+     "week": {
+      "longest": {
+       "minutes": 30,
+       "users": 1
+      },
+      "restore": 1,
+      "save": 3,
+      "start": 9
+     }
+    },
+    {
+     "game": "환세희담 오프닝",
+     "longest": null,
+     "restore": 0,
+     "save": 0,
+     "start": 1,
+     "week": {
+      "longest": null,
+      "restore": 0,
+      "save": 0,
+      "start": 1
+     }
+    },
+    {
+     "game": "환세패유기",
+     "longest": null,
+     "restore": 0,
+     "save": 0,
+     "start": 0,
+     "week": {
+      "longest": {
+       "minutes": 120,
+       "users": 1
+      },
+      "restore": 0,
+      "save": 0,
+      "start": 5
+     }
+    },
+    {
+     "game": "환세포물장",
+     "longest": null,
+     "restore": 0,
+     "save": 0,
+     "start": 0,
+     "week": {
+      "longest": null,
+      "restore": 0,
+      "save": 0,
+      "start": 1
+     }
+    },
+    {
+     "game": "환세쾌진극",
+     "longest": null,
+     "restore": 0,
+     "save": 0,
+     "start": 0,
+     "week": {
+      "longest": null,
+      "restore": 0,
+      "save": 0,
+      "start": 1
+     }
+    }
+   ],
+   "hourPattern": [
+    2.04,
+    1.82,
+    1.14,
+    0.89,
+    0.5,
+    0.54,
+    0.64,
+    0.5,
+    0.71,
+    1.96,
+    1.43,
+    2.0,
+    1.5,
+    1.46,
+    1.5,
+    2.5,
+    2.04,
+    2.14,
+    1.89,
+    1.71,
+    2.54,
+    2.0,
+    2.36,
+    2.64
+   ],
+   "insights": [
+    {
+     "text": "어제는 평소와 크게 다른 점이 없었습니다 — 방문자도 페이지별 조회도 늘 보던 범위 안입니다.",
+     "tone": "flat"
+    }
+   ],
+   "longest": null,
+   "settled": {
+    "avgDuration": 977.123296759434,
+    "engagementRate": 0.6509433962264151,
+    "from": "2026-12-10",
+    "sessions": 212,
+    "to": "2026-12-16"
+   },
+   "updatedAt": "2026-12-18 08:23",
+   "ydayHours": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    0,
+    1,
+    0,
+    1,
+    5,
+    0
+   ],
+   "ydayPages": [
+    {
+     "fresh": null,
+     "host": "suiko.atah.io",
+     "name": "/kr.html",
+     "priorAvg": 29.296296296296298,
+     "ratio": 0.9,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세취호전",
+     "users": 10,
+     "views": 27
+    },
+    {
+     "fresh": null,
+     "host": "suiko.atah.io",
+     "name": "/patch.html",
+     "priorAvg": 5.777777777777778,
+     "ratio": 0.7,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세취호전 한국어판 개선 패치",
+     "users": 3,
+     "views": 4
+    },
+    {
+     "fresh": null,
+     "host": "pc98.atah.io",
+     "name": "/hukyou.html",
+     "priorAvg": 4.222222222222222,
+     "ratio": 0.5,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세풍광전",
+     "users": 2,
+     "views": 2
+    },
+    {
+     "fresh": null,
+     "host": "atah.io",
+     "name": "/",
+     "priorAvg": 3.6296296296296298,
+     "ratio": 0.3,
+     "rising": null,
+     "section": "메인 (아타호의 거처)",
+     "spike": false,
+     "title": "아타호의 거처",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "atah.io",
+     "name": "/kitan_manual/",
+     "priorAvg": 0.3333333333333333,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세희담 취급설명서",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "kaisin.atah.io",
+     "name": "/",
+     "priorAvg": 1.5925925925925926,
+     "ratio": 0.6,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세쾌진극 웹 버전",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "pc98.atah.io",
+     "name": "/kitan-opening.html",
+     "priorAvg": 0.6296296296296297,
+     "ratio": 1.0,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세희담 오프닝",
+     "users": 1,
+     "views": 1
+    },
+    {
+     "fresh": null,
+     "host": "pc98.atah.io",
+     "name": "/kitan.html",
+     "priorAvg": 5.074074074074074,
+     "ratio": 0.2,
+     "rising": null,
+     "section": "",
+     "spike": false,
+     "title": "환세희담",
+     "users": 1,
+     "views": 1
+    }
+   ],
+   "ydaySites": [
+    {
+     "name": "suiko.atah.io",
+     "views": 31
+    },
+    {
+     "name": "pc98.atah.io",
+     "views": 4
+    },
+    {
+     "name": "atah.io",
+     "views": 2
+    },
+    {
+     "name": "kaisin.atah.io",
+     "views": 1
+    }
+   ],
+   "ydaySources": [
+    {
+     "name": "직접 방문",
+     "sessions": 14
+    },
+    {
+     "name": "namu.wiki",
+     "sessions": 3
+    },
+    {
+     "name": "google",
+     "sessions": 2
+    },
+    {
+     "name": "chatgpt.com",
+     "sessions": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "sessions": 1
+    }
+   ],
+   "ydayUnresolved": 5,
+   "yesterday": {
+    "date": "2026-12-17",
+    "newUsers": 10,
+    "sessions": 21,
+    "users": 15,
+    "views": 38
+   }
   }
  },
  "hourPattern": [
-  2.11,
+  2.04,
   1.82,
-  1.18,
-  1.04,
-  0.57,
-  0.61,
+  1.14,
+  0.89,
+  0.5,
+  0.54,
   0.64,
   0.5,
-  0.75,
-  1.89,
-  1.5,
-  2.04,
-  1.5,
+  0.71,
+  1.96,
+  1.43,
+  2.0,
   1.5,
   1.46,
-  2.39,
+  1.5,
+  2.5,
   2.04,
-  2.18,
-  1.96,
-  1.75,
+  2.14,
+  1.89,
+  1.71,
   2.54,
-  2.11,
-  2.25,
-  2.75
+  2.0,
+  2.36,
+  2.64
  ],
  "insights": [
   {
-   "text": "어제 페이지별 조회는 늘 보던 범위 안입니다.",
+   "text": "어제는 평소와 크게 다른 점이 없었습니다 — 방문자도 페이지별 조회도 늘 보던 범위 안입니다.",
    "tone": "flat"
-  },
-  {
-   "key": "search:down",
-   "span": "week",
-   "text": "검색 유입이 **12세션**으로, 그 전 3주 평균(주 34세션)의 절반 아래입니다.",
-   "tone": "down"
   }
  ],
  "longest": null,
@@ -13587,7 +13487,7 @@ window.DASHBOARD_DATA['ga4'] = {
   "propertyId": "516513119",
   "settledDays": 7,
   "trendDays": 28,
-  "updatedAt": "2026-12-17 10:18"
+  "updatedAt": "2026-12-18 08:23"
  },
  "months": [
   {
@@ -13675,97 +13575,149 @@ window.DASHBOARD_DATA['ga4'] = {
    "views": 60.2
   },
   {
-   "days": 16,
+   "days": 17,
    "month": "2026-12",
    "partial": true,
-   "users": 19.2,
-   "views": 65.8
+   "users": 18.9,
+   "views": 64.1
   }
  ],
  "settled": {
-  "avgDuration": 986.8207270698689,
-  "engagementRate": 0.6506550218340611,
-  "from": "2026-12-09",
-  "sessions": 229,
-  "to": "2026-12-15"
+  "avgDuration": 977.123296759434,
+  "engagementRate": 0.6509433962264151,
+  "from": "2026-12-10",
+  "sessions": 212,
+  "to": "2026-12-16"
  },
  "weekCompare": {
-  "prevUsers": 20.0,
-  "prevViews": 70.0,
-  "users": 18.7,
-  "views": 61.3
+  "prevUsers": 17.0,
+  "prevViews": 69.3,
+  "users": 17.7,
+  "views": 53.0
  },
  "ydayHours": [
-  1,
-  1,
-  0,
   0,
   1,
   0,
   0,
   0,
   0,
-  2,
-  1,
-  1,
-  1,
   1,
   0,
-  4,
+  0,
+  3,
+  0,
+  0,
   1,
   2,
   2,
-  0,
-  0,
+  3,
   2,
   2,
-  2
+  0,
+  1,
+  0,
+  1,
+  5,
+  0
  ],
  "ydayPages": [
   {
    "fresh": null,
    "host": "suiko.atah.io",
    "name": "/kr.html",
-   "priorAvg": 29.40740740740741,
-   "ratio": 0.6,
+   "priorAvg": 29.296296296296298,
+   "ratio": 0.9,
    "rising": null,
    "section": "",
    "spike": false,
    "title": "환세취호전",
-   "users": 8,
-   "views": 19
+   "users": 10,
+   "views": 27
   },
   {
    "fresh": null,
-   "host": "atah.io",
-   "name": "/",
-   "priorAvg": 3.6666666666666665,
+   "host": "suiko.atah.io",
+   "name": "/patch.html",
+   "priorAvg": 5.777777777777778,
+   "ratio": 0.7,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "환세취호전 한국어판 개선 패치",
+   "users": 3,
+   "views": 4
+  },
+  {
+   "fresh": null,
+   "host": "pc98.atah.io",
+   "name": "/hukyou.html",
+   "priorAvg": 4.222222222222222,
    "ratio": 0.5,
    "rising": null,
-   "section": "메인 (아타호의 거처)",
+   "section": "",
    "spike": false,
-   "title": "아타호의 거처",
+   "title": "환세풍광전",
    "users": 2,
    "views": 2
   },
   {
    "fresh": null,
-   "host": "pc98.atah.io",
+   "host": "atah.io",
    "name": "/",
-   "priorAvg": 6.962962962962963,
+   "priorAvg": 3.6296296296296298,
    "ratio": 0.3,
+   "rising": null,
+   "section": "메인 (아타호의 거처)",
+   "spike": false,
+   "title": "아타호의 거처",
+   "users": 1,
+   "views": 1
+  },
+  {
+   "fresh": null,
+   "host": "atah.io",
+   "name": "/kitan_manual/",
+   "priorAvg": 0.3333333333333333,
+   "ratio": 1.0,
    "rising": null,
    "section": "",
    "spike": false,
-   "title": "PC-98 환세 시리즈 웹 에뮬레이터",
-   "users": 0,
-   "views": 2
+   "title": "환세희담 취급설명서",
+   "users": 1,
+   "views": 1
+  },
+  {
+   "fresh": null,
+   "host": "kaisin.atah.io",
+   "name": "/",
+   "priorAvg": 1.5925925925925926,
+   "ratio": 0.6,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "환세쾌진극 웹 버전",
+   "users": 1,
+   "views": 1
+  },
+  {
+   "fresh": null,
+   "host": "pc98.atah.io",
+   "name": "/kitan-opening.html",
+   "priorAvg": 0.6296296296296297,
+   "ratio": 1.0,
+   "rising": null,
+   "section": "",
+   "spike": false,
+   "title": "환세희담 오프닝",
+   "users": 1,
+   "views": 1
   },
   {
    "fresh": null,
    "host": "pc98.atah.io",
    "name": "/kitan.html",
-   "priorAvg": 5.185185185185185,
+   "priorAvg": 5.074074074074074,
    "ratio": 0.2,
    "rising": null,
    "section": "",
@@ -13773,63 +13725,54 @@ window.DASHBOARD_DATA['ga4'] = {
    "title": "환세희담",
    "users": 1,
    "views": 1
-  },
-  {
-   "fresh": null,
-   "host": "suiko.atah.io",
-   "name": "/patch.html",
-   "priorAvg": 5.925925925925926,
-   "ratio": 0.2,
-   "rising": null,
-   "section": "",
-   "spike": false,
-   "title": "환세취호전 한국어판 개선 패치",
-   "users": 1,
-   "views": 1
   }
  ],
  "ydaySites": [
   {
    "name": "suiko.atah.io",
-   "views": 20
+   "views": 31
   },
   {
    "name": "pc98.atah.io",
-   "views": 3
+   "views": 4
   },
   {
    "name": "atah.io",
    "views": 2
+  },
+  {
+   "name": "kaisin.atah.io",
+   "views": 1
   }
  ],
  "ydaySources": [
   {
    "name": "직접 방문",
-   "sessions": 11
+   "sessions": 14
   },
   {
    "name": "namu.wiki",
-   "sessions": 7
+   "sessions": 3
   },
   {
-   "name": "bbs.ruliweb.com",
+   "name": "google",
+   "sessions": 2
+  },
+  {
+   "name": "chatgpt.com",
    "sessions": 1
   },
   {
    "name": "m.search.naver.com",
    "sessions": 1
-  },
-  {
-   "name": "naver",
-   "sessions": 1
   }
  ],
- "ydayUnresolved": 7,
+ "ydayUnresolved": 5,
  "yesterday": {
-  "date": "2026-12-16",
-  "newUsers": 7,
+  "date": "2026-12-17",
+  "newUsers": 10,
   "sessions": 21,
-  "users": 11,
-  "views": 25
+  "users": 15,
+  "views": 38
  }
 };
