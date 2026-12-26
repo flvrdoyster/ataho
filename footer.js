@@ -113,6 +113,12 @@
             }
         }
         footer.innerHTML = footerHTML;
+        if (window.SITE_VERSION) {
+            const version = document.createElement('p');
+            version.className = 'site-version';
+            version.textContent = window.SITE_VERSION;
+            footer.appendChild(version);
+        }
         if (install) footer.prepend(...install);
     }
 
