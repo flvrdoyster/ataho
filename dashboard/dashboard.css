@@ -455,6 +455,15 @@ svg {
     padding-right: 0;
 }
 
+.rank tr.filler {
+    visibility: hidden;
+}
+
+.rank tr.filler td,
+.rank tr:has(+ tr.filler) td {
+    border-bottom-color: transparent;
+}
+
 .rank td.bar {
     background: linear-gradient(var(--rank-bar), var(--rank-bar)) left bottom / var(--w, 0%) 2px no-repeat;
 }
@@ -678,6 +687,15 @@ svg {
     color: var(--plane-muted);
 }
 
+@media (min-width: 861px) {
+    .rank.capped td.page {
+        max-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
 @media (max-width: 860px) {
     .panel {
         grid-template-columns: minmax(0, 1fr);
@@ -685,6 +703,10 @@ svg {
 
     .panel > * {
         grid-column: span 1;
+    }
+
+    .rank tr.filler {
+        display: none;
     }
 }
 
