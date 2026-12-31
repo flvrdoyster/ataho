@@ -519,6 +519,21 @@ svg {
     color: var(--plane-muted);
 }
 
+.rank.sources .name {
+    overflow-wrap: anywhere;
+}
+
+.rank.sources td.num,
+.rank.sources th.num {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.rank.sources td.num .week {
+    margin-left: 0;
+}
+
+.rank.sources td.day,
 .rank.games td.num {
     font-weight: var(--font-weight-bold);
 }

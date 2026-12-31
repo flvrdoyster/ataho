@@ -568,9 +568,9 @@ window.DASHBOARD_DATA['ga4'] = {
      "minutes": 120,
      "users": 3
     },
-    "restore": 19,
-    "save": 26,
-    "start": 63
+    "restore": 17,
+    "save": 25,
+    "start": 59
    }
   },
   {
@@ -587,9 +587,9 @@ window.DASHBOARD_DATA['ga4'] = {
      "minutes": 60,
      "users": 1
     },
-    "restore": 3,
+    "restore": 2,
     "save": 8,
-    "start": 12
+    "start": 11
    }
   },
   {
@@ -931,7 +931,74 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 219,
     "to": "2026-12-02"
    },
-   "updatedAt": "2026-12-05 11:18",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 31,
+     "users": 63
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 30,
+     "users": 35
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 9,
+     "users": 12
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 4,
+     "users": 6
+    },
+    {
+     "name": "naver",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "m.cafe.naver.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "namu.moe",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     5,
     3,
@@ -1400,14 +1467,81 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 921.9851461752988,
+    "avgDuration": 921.985146175299,
     "engagementRate": 0.6095617529880478,
     "from": "2026-11-27",
     "longest": null,
     "sessions": 251,
     "to": "2026-12-03"
    },
-   "updatedAt": "2026-12-06 10:30",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 67
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 28,
+     "users": 32
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "github.com",
+     "starts": 3,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "namu.moe",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     3,
@@ -1940,14 +2074,81 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 943.0432528804781,
+    "avgDuration": 943.043252880478,
     "engagementRate": 0.6254980079681275,
     "from": "2026-11-28",
     "longest": null,
     "sessions": 251,
     "to": "2026-12-04"
    },
-   "updatedAt": "2026-12-07 10:46",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 34,
+     "users": 70
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 24,
+     "users": 28
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 5,
+     "users": 7
+    },
+    {
+     "name": "github.com",
+     "starts": 3,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "namu.moe",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     3,
     1,
@@ -2456,14 +2657,81 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 978.8224428064517,
+    "avgDuration": 978.8224428064516,
     "engagementRate": 0.6169354838709677,
     "from": "2026-11-29",
     "longest": null,
     "sessions": 248,
     "to": "2026-12-05"
    },
-   "updatedAt": "2026-12-08 15:40",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 70
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 22,
+     "users": 28
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "github.com",
+     "starts": 3,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     1,
@@ -2918,7 +3186,74 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 249,
     "to": "2026-12-06"
    },
-   "updatedAt": "2026-12-09 13:35",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 70
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 21,
+     "users": 29
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 4,
+     "users": 6
+    },
+    {
+     "name": "github.com",
+     "starts": 3,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     2,
@@ -3393,14 +3728,81 @@ window.DASHBOARD_DATA['ga4'] = {
     "source": "naver"
    },
    "settled": {
-    "avgDuration": 1023.1703576434425,
+    "avgDuration": 1023.1703576434426,
     "engagementRate": 0.6024590163934426,
     "from": "2026-12-01",
     "longest": null,
     "sessions": 244,
     "to": "2026-12-07"
    },
-   "updatedAt": "2026-12-10 17:44",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 29,
+     "users": 67
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 19,
+     "users": 25
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 4,
+     "users": 5
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     0,
     0,
@@ -3757,7 +4159,74 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 236,
     "to": "2026-12-08"
    },
-   "updatedAt": "2026-12-11 19:00",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 67
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 16,
+     "users": 22
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "gemini.google.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     2,
@@ -4243,7 +4712,69 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 248,
     "to": "2026-12-09"
    },
-   "updatedAt": "2026-12-12 19:26",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 26,
+     "users": 45
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 14,
+     "users": 21
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 8,
+     "users": 10
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     1,
@@ -4762,7 +5293,69 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 226,
     "to": "2026-12-10"
    },
-   "updatedAt": "2026-12-13 17:24",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 25,
+     "users": 43
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 14,
+     "users": 20
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 8
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 3,
+     "users": 5
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     4,
     1,
@@ -5189,7 +5782,74 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 209,
     "to": "2026-12-11"
    },
-   "updatedAt": "2026-12-14 17:55",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 30,
+     "users": 50
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 12,
+     "users": 17
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 10,
+     "users": 11
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 8,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 4,
+     "users": 6
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "yahoo",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     4,
     1,
@@ -5638,7 +6298,7 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 1028.539112233645,
+    "avgDuration": 1028.5391122336448,
     "engagementRate": 0.602803738317757,
     "from": "2026-12-06",
     "longest": {
@@ -5653,7 +6313,69 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 214,
     "to": "2026-12-12"
    },
-   "updatedAt": "2026-12-15 23:55",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 28,
+     "users": 50
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 13,
+     "users": 16
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 10,
+     "users": 11
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 3,
+     "users": 5
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     1,
@@ -6093,7 +6815,69 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 208,
     "to": "2026-12-13"
    },
-   "updatedAt": "2026-12-16 18:08",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 31,
+     "users": 53
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 13,
+     "users": 16
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 11,
+     "users": 13
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 3,
+     "users": 5
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     2,
@@ -6476,7 +7260,69 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 216,
     "to": "2026-12-14"
    },
-   "updatedAt": "2026-12-17 10:18",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 33,
+     "users": 55
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 15,
+     "users": 20
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 11,
+     "users": 14
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 3,
+     "users": 5
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     2,
@@ -6879,14 +7725,76 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 986.8207270698691,
+    "avgDuration": 986.820727069869,
     "engagementRate": 0.6506550218340611,
     "from": "2026-12-09",
     "longest": null,
     "sessions": 229,
     "to": "2026-12-15"
    },
-   "updatedAt": "2026-12-18 08:23",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 57
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 14,
+     "users": 20
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 8,
+     "users": 11
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 7,
+     "users": 8
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "google",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "m.dcinside.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     1,
@@ -7226,7 +8134,64 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 212,
     "to": "2026-12-16"
    },
-   "updatedAt": "2026-12-19 08:24",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 56
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 14,
+     "users": 20
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 6,
+     "users": 7
+    },
+    {
+     "name": "google",
+     "starts": 3,
+     "users": 5
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bing",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     0,
     1,
@@ -7605,14 +8570,66 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 826.5666031377551,
+    "avgDuration": 826.566603137755,
     "engagementRate": 0.6428571428571429,
     "from": "2026-12-11",
     "longest": null,
     "sessions": 196,
     "to": "2026-12-17"
    },
-   "updatedAt": "2026-12-20 07:49",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 32,
+     "users": 54
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 14,
+     "users": 19
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 8,
+     "users": 9
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "google",
+     "starts": 4,
+     "users": 6
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     1,
@@ -7973,14 +8990,66 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 875.196263605128,
+    "avgDuration": 875.1962636051281,
     "engagementRate": 0.6564102564102564,
     "from": "2026-12-12",
     "longest": null,
     "sessions": 195,
     "to": "2026-12-18"
    },
-   "updatedAt": "2026-12-21 08:07",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 29,
+     "users": 52
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 17,
+     "users": 22
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "google",
+     "starts": 5,
+     "users": 6
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 6
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     3,
     2,
@@ -8362,7 +9431,59 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 181,
     "to": "2026-12-19"
    },
-   "updatedAt": "2026-12-22 10:59",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 31,
+     "users": 52
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 18,
+     "users": 23
+    },
+    {
+     "name": "google",
+     "starts": 5,
+     "users": 6
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 5
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 4,
+     "users": 6
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     3,
     0,
@@ -8751,7 +9872,64 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 176,
     "to": "2026-12-20"
    },
-   "updatedAt": "2026-12-23 09:12",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 38,
+     "users": 58
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 17,
+     "users": 21
+    },
+    {
+     "name": "google",
+     "starts": 5,
+     "users": 6
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 5
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 3,
+     "users": 6
+    },
+    {
+     "name": "github.com",
+     "starts": 2,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     3,
     3,
@@ -9144,14 +10322,71 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 821.4857693782384,
+    "avgDuration": 821.4857693782382,
     "engagementRate": 0.616580310880829,
     "from": "2026-12-15",
     "longest": null,
     "sessions": 193,
     "to": "2026-12-21"
    },
-   "updatedAt": "2026-12-24 08:59",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 39,
+     "users": 59
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 16,
+     "users": 18
+    },
+    {
+     "name": "google",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 5
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 2,
+     "users": 4
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     4,
     3,
@@ -9509,7 +10744,64 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 195,
     "to": "2026-12-22"
    },
-   "updatedAt": "2026-12-25 08:56",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 41,
+     "users": 62
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 19,
+     "users": 21
+    },
+    {
+     "name": "google",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 5
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 2,
+     "users": 4
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     0,
@@ -9909,7 +11201,64 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 194,
     "to": "2026-12-23"
    },
-   "updatedAt": "2026-12-26 08:43",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 41,
+     "users": 63
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 17,
+     "users": 19
+    },
+    {
+     "name": "google",
+     "starts": 5,
+     "users": 7
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 5,
+     "users": 5
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     0,
     2,
@@ -10238,7 +11587,59 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 195,
     "to": "2026-12-24"
    },
-   "updatedAt": "2026-12-27 08:25",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 44,
+     "users": 75
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 18,
+     "users": 21
+    },
+    {
+     "name": "google",
+     "starts": 8,
+     "users": 10
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 4,
+     "users": 4
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 2,
+     "users": 3
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     1,
     3,
@@ -10627,7 +12028,64 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 210,
     "to": "2026-12-25"
    },
-   "updatedAt": "2026-12-28 08:31",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 45,
+     "users": 95
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 17,
+     "users": 19
+    },
+    {
+     "name": "google",
+     "starts": 9,
+     "users": 10
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 4,
+     "users": 5
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 2,
+     "users": 4
+    },
+    {
+     "name": "github.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 1
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "naver",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     0,
     2,
@@ -11092,14 +12550,66 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 618.6134999078948,
+    "avgDuration": 618.6134999078946,
     "engagementRate": 0.5350877192982456,
     "from": "2026-12-20",
     "longest": null,
     "sessions": 228,
     "to": "2026-12-26"
    },
-   "updatedAt": "2026-12-29 11:48",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 46,
+     "users": 97
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 18,
+     "users": 19
+    },
+    {
+     "name": "google",
+     "starts": 9,
+     "users": 10
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 5,
+     "users": 8
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 4,
+     "users": 8
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "naver",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "serpcraft.online",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     1,
@@ -11568,7 +13078,54 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 239,
     "to": "2026-12-27"
    },
-   "updatedAt": "2026-12-30 10:13",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 37,
+     "users": 92
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 20,
+     "users": 22
+    },
+    {
+     "name": "google",
+     "starts": 10,
+     "users": 12
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 6,
+     "users": 8
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 3,
+     "users": 8
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 0,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     3,
@@ -11994,14 +13551,61 @@ window.DASHBOARD_DATA['ga4'] = {
    ],
    "longest": null,
    "settled": {
-    "avgDuration": 583.0514712592592,
+    "avgDuration": 583.0514712592593,
     "engagementRate": 0.5277777777777778,
     "from": "2026-12-22",
     "longest": null,
     "sessions": 216,
     "to": "2026-12-28"
    },
-   "updatedAt": "2026-12-31 09:55",
+   "updatedAt": "2026-12-31 14:29",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 36,
+     "users": 89
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 20,
+     "users": 22
+    },
+    {
+     "name": "google",
+     "starts": 9,
+     "users": 11
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 4,
+     "users": 9
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 3
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     0,
     2,
@@ -12245,9 +13849,9 @@ window.DASHBOARD_DATA['ga4'] = {
        "minutes": 120,
        "users": 3
       },
-      "restore": 19,
-      "save": 26,
-      "start": 63
+      "restore": 17,
+      "save": 25,
+      "start": 59
      }
     },
     {
@@ -12264,9 +13868,9 @@ window.DASHBOARD_DATA['ga4'] = {
        "minutes": 60,
        "users": 1
       },
-      "restore": 3,
+      "restore": 2,
       "save": 8,
-      "start": 12
+      "start": 11
      }
     },
     {
@@ -12407,7 +14011,54 @@ window.DASHBOARD_DATA['ga4'] = {
     "sessions": 211,
     "to": "2026-12-29"
    },
-   "updatedAt": "2026-12-31 09:55",
+   "updatedAt": "2026-12-31 14:27",
+   "weekSources": [
+    {
+     "name": "직접 방문",
+     "starts": 35,
+     "users": 88
+    },
+    {
+     "name": "namu.wiki",
+     "starts": 18,
+     "users": 19
+    },
+    {
+     "name": "google",
+     "starts": 9,
+     "users": 11
+    },
+    {
+     "name": "chatgpt.com",
+     "starts": 7,
+     "users": 9
+    },
+    {
+     "name": "oysterbay.tistory.com",
+     "starts": 4,
+     "users": 9
+    },
+    {
+     "name": "m.search.naver.com",
+     "starts": 1,
+     "users": 3
+    },
+    {
+     "name": "naver",
+     "starts": 1,
+     "users": 2
+    },
+    {
+     "name": "bbs.ruliweb.com",
+     "starts": 0,
+     "users": 1
+    },
+    {
+     "name": "cafe.naver.com",
+     "starts": 0,
+     "users": 1
+    }
+   ],
    "ydayHours": [
     2,
     0,
@@ -12567,7 +14218,7 @@ window.DASHBOARD_DATA['ga4'] = {
      "sessions": 1
     }
    ],
-   "ydayUnresolved": 6,
+   "ydayUnresolved": 0,
    "yesterday": {
     "date": "2026-12-30",
     "newUsers": 8,
@@ -12616,7 +14267,7 @@ window.DASHBOARD_DATA['ga4'] = {
   "propertyId": "516513119",
   "settledDays": 7,
   "trendDays": 28,
-  "updatedAt": "2026-12-31 09:55"
+  "updatedAt": "2026-12-31 14:27"
  },
  "months": [
   {
@@ -12724,6 +14375,53 @@ window.DASHBOARD_DATA['ga4'] = {
   "users": 22.0,
   "views": 57.0
  },
+ "weekSources": [
+  {
+   "name": "직접 방문",
+   "starts": 35,
+   "users": 88
+  },
+  {
+   "name": "namu.wiki",
+   "starts": 18,
+   "users": 19
+  },
+  {
+   "name": "google",
+   "starts": 9,
+   "users": 11
+  },
+  {
+   "name": "chatgpt.com",
+   "starts": 7,
+   "users": 9
+  },
+  {
+   "name": "oysterbay.tistory.com",
+   "starts": 4,
+   "users": 9
+  },
+  {
+   "name": "m.search.naver.com",
+   "starts": 1,
+   "users": 3
+  },
+  {
+   "name": "naver",
+   "starts": 1,
+   "users": 2
+  },
+  {
+   "name": "bbs.ruliweb.com",
+   "starts": 0,
+   "users": 1
+  },
+  {
+   "name": "cafe.naver.com",
+   "starts": 0,
+   "users": 1
+  }
+ ],
  "ydayHours": [
   2,
   0,
@@ -12883,7 +14581,7 @@ window.DASHBOARD_DATA['ga4'] = {
    "sessions": 1
   }
  ],
- "ydayUnresolved": 6,
+ "ydayUnresolved": 0,
  "yesterday": {
   "date": "2026-12-30",
   "newUsers": 8,

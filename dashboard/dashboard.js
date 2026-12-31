@@ -47,6 +47,7 @@
     }
 
     const MONTHS_SHOWN = 6;
+    const QUIET_SOURCES_SHOWN = 4;
     const shownMonths = (d) => (d.months || []).slice(-MONTHS_SHOWN);
     const monthLabel = (m) => m.month.slice(2).replace('-', '.');
     const nf = new Intl.NumberFormat('ko-KR');
@@ -359,7 +360,9 @@
             ${stat('페이지 조회', base.views, '회', fmt)}
             ${stat('세션', base.sessions, '', fmt)}
             ${stat('방문자당 페이지', pu, '장', dec1)}
-        </div>`, 'accent stretch'));
+        </div>${data.excludedSessions
+            ? `<p class="note-line">봇으로 보이는 해외 접속 ${fmt(data.excludedSessions)}건 제외</p>` : ''}`,
+        'accent stretch'));
 
     parts.push(mod(7, '평소와 견주면',
         `최근 ${data.daily.length}일 일별 방문자 ·
@@ -457,9 +460,21 @@
     const refLinks = (s) => (s.refs || []).filter((r) => /^https?:\/\//.test(r.url)).map((r) =>
         `<div class="ref"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">` +
         `${esc(r.url.replace(/^https?:\/\//, ''))}</a> · ${fmt(r.sessions)}</div>`).join('');
+    const weekLabel = isLatest ? '최근 7일' : `${mmdd(y.date)}까지 7일`;
+    const weekSources = data.weekSources || [];
+    const hasWeek = weekSources.length > 0;
+    const weekOf = (name) => weekSources.find((w) => w.name === name) || { users: 0, starts: 0 };
+    const weekCells = (w) => (hasWeek ? `<td class="num"><span class="week">${fmt(w.users)}</span></td>` +
+        `<td class="num"><span class="week">${fmt(w.starts)}</span></td>` : '');
+    const quiet = weekSources.filter((w) => !data.ydaySources.some((s) => s.name === w.name));
+    const shownQuiet = quiet.slice(0, QUIET_SOURCES_SHOWN);
     const srcRows = data.ydaySources.map((s) =>
         `<tr><td class="name bar" style="${barW(s.sessions, srcMax)}">${esc(s.name)}${refLinks(s)}</td>` +
-        `<td class="num">${fmt(s.sessions)}</td></tr>`).join('');
+        `<td class="num day">${fmt(s.sessions)}</td>${weekCells(weekOf(s.name))}</tr>`).join('') +
+        shownQuiet.map((w) => `<tr><td class="name">${esc(w.name)}</td>` +
+            `<td class="num">—</td>${weekCells(w)}</tr>`).join('');
+    const moreQuiet = quiet.length > shownQuiet.length
+        ? `<p class="note-line">${esc(weekLabel)}에만 온 출처 ${fmt(quiet.length - shownQuiet.length)}곳은 줄였습니다.</p>` : '';
 
     const unresolved = data.ydayUnresolved
         ? `<p class="note-line">${data.confirmed
@@ -496,11 +511,13 @@
 
     const srcMod = mod(5, `${dayLabel} 온 곳`,
         `유입원별 세션 · 출처가 여럿 붙는 세션이 있어
-         합계가 ${dayLabel} 세션 수와 다를 수 있습니다`,
-        `<div class="scroll"><table class="rank"><thead><tr>
-            <th>출처</th><th class="num">세션</th></tr></thead><tbody>${srcRows ||
+         합계가 ${dayLabel} 세션 수와 다를 수 있습니다${hasWeek ? ` · 옅은 숫자는 ${esc(weekLabel)} 인원` : ''}`,
+        `<div class="scroll"><table class="rank${hasWeek ? ' sources' : ''}"><thead><tr>
+            <th>출처</th><th class="num">세션</th>${hasWeek
+                ? '<th class="num">방문자</th><th class="num">게임 시작</th>' : ''}</tr></thead><tbody>${srcRows ||
             '<tr><td colspan="2" class="dim">분류된 유입원이 없습니다.</td></tr>'}
          </tbody></table></div>
+         ${moreQuiet}
          ${unresolved}`, pageLimit ? 'stretch' : '');
 
     const pagesMod = mod(7, `${dayLabel} 본 페이지`,
@@ -522,7 +539,6 @@
 
     const games = data.games || [];
     if (games.length) {
-        const weekLabel = isLatest ? '최근 7일' : `${mmdd(y.date)}까지 7일`;
         const gameMax = Math.max(0, ...games.map((g) => g.start));
         const longest = (l) => (l ? `${fmt(l.minutes)}분 넘게 ${fmt(l.users)}명` : '—');
         const cell = (day, week) => `<td class="num">${day}<span class="week">/ ${week}</span></td>`;

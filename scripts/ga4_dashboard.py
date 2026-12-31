@@ -94,12 +94,13 @@ SITE_TITLE_SUFFIX = " : atah.io"
 
 class Target:
 
-    def __init__(self, key, label, property_id, hosts, *, split_hosts):
+    def __init__(self, key, label, property_id, hosts, *, split_hosts, drop_foreign_bots=False):
         self.key = key
         self.label = label
         self.property_id = property_id
         self.hosts = hosts
         self.split_hosts = split_hosts
+        self.drop_foreign_bots = drop_foreign_bots
 
 
 def build_targets():
@@ -113,7 +114,7 @@ def build_targets():
     if blog_id:
         targets.append(Target(
             key="blog", label="블로그", property_id=blog_id,
-            hosts=BLOG_HOSTS, split_hosts=False,
+            hosts=BLOG_HOSTS, split_hosts=False, drop_foreign_bots=True,
         ))
     return targets
 
@@ -134,14 +135,77 @@ def load_credentials():
     )
 
 
+BOT_CELL_DIMS = ("country", "city", "landingPage", "browser", "screenResolution")
+HOME_COUNTRY = "South Korea"
+UNKNOWN_COUNTRIES = {"(not set)", ""}
+BOT_MAX_SECONDS = 10
+
+
+def exact(field, value):
+    return FilterExpression(filter=Filter(
+        field_name=field, string_filter=Filter.StringFilter(value=value)))
+
+
+def any_of(field, values):
+    return FilterExpression(filter=Filter(
+        field_name=field, in_list_filter=Filter.InListFilter(values=list(values))))
+
+
+def resolve_day(tag):
+    if tag == "yesterday":
+        tag = "1daysAgo"
+    if tag.endswith("daysAgo"):
+        return datetime.now(KST).date() - timedelta(days=int(tag[:-len("daysAgo")]))
+    return date.fromisoformat(tag)
+
+
+def looks_foreign_bot(r):
+    return (r["country"] != HOME_COUNTRY and r["country"] not in UNKNOWN_COUNTRIES
+            and r["sessionSource"] == "(direct)"
+            and r["screenPageViews"] <= r["sessions"]
+            and r["averageSessionDuration"] < BOT_MAX_SECONDS
+            and r["engagedSessions"] == 0)
+
+
+@lru_cache(maxsize=None)
+def foreign_bot_cells(client, target):
+    verdicts = {}
+    for r in report(client, target, dimensions=("date", *BOT_CELL_DIMS, "sessionSource"),
+                    metrics=["sessions", "screenPageViews", "averageSessionDuration", "engagedSessions"],
+                    date_range=(LONG_START, "yesterday"), limit=100000, exclude_foreign=False):
+        cells = verdicts.setdefault(date_key(r["date"]), {})
+        cell = tuple(r[d] for d in BOT_CELL_DIMS)
+        cells[cell] = cells.get(cell, True) and looks_foreign_bot(r)
+    return {day: [cell for cell, bot in cells.items() if bot] for day, cells in verdicts.items()}
+
+
+def not_foreign_bots(client, target, date_range):
+    start, end = (resolve_day(tag) for tag in date_range)
+    found = []
+    for day, cells in foreign_bot_cells(client, target).items():
+        if not start <= date.fromisoformat(day) <= end:
+            continue
+        pinned = [] if start == end else [exact("date", day.replace("-", ""))]
+        found += [FilterExpression(and_group=FilterExpressionList(
+            expressions=pinned + [exact(d, v) for d, v in zip(BOT_CELL_DIMS, cell)])) for cell in cells]
+    if not found:
+        return None
+    return FilterExpression(not_expression=FilterExpression(
+        or_group=FilterExpressionList(expressions=found)))
+
+
 def report(client, target, *, dimensions=(), metrics, date_range, dimension_filter=None,
-           order_by=None, limit=None, offset=None, exclude_bots=True):
+           order_by=None, limit=None, offset=None, exclude_bots=True, exclude_foreign=True):
     start, end = date_range
     expressions = [target.hosts]
     if dimension_filter is not None:
         expressions.append(dimension_filter)
     if exclude_bots:
         expressions.append(NOT_BOT)
+        if exclude_foreign and target.drop_foreign_bots:
+            foreign = not_foreign_bots(client, target, date_range)
+            if foreign is not None:
+                expressions.append(foreign)
     dimension_filter = (expressions[0] if len(expressions) == 1 else
                         FilterExpression(and_group=FilterExpressionList(expressions=expressions)))
 
@@ -184,13 +248,13 @@ def latest_titles(client, target, date_range):
     return {path: title for path, (_, title) in latest.items()}
 
 
-def totals(client, target, date_range, metrics):
-    rows = report(client, target, metrics=metrics, date_range=date_range)
+def totals(client, target, date_range, metrics, **kw):
+    rows = report(client, target, metrics=metrics, date_range=date_range, **kw)
     return rows[0] if rows else {m: 0.0 for m in metrics}
 
 
 def fetch_longest_visit(client, target, date_range):
-    base = totals(client, target, date_range, ["sessions", "averageSessionDuration"])
+    base = totals(client, target, date_range, ["sessions", "averageSessionDuration"], exclude_foreign=False)
     n_sessions, avg = base["sessions"], base["averageSessionDuration"]
     if n_sessions < 1:
         return None
@@ -198,7 +262,7 @@ def fetch_longest_visit(client, target, date_range):
 
     rows = report(client, target, dimensions=LONGEST_DIMS,
                   metrics=["sessions", "averageSessionDuration"],
-                  date_range=date_range, limit=5000)
+                  date_range=date_range, limit=5000, exclude_foreign=False)
     if not rows:
         return None
 
@@ -225,7 +289,7 @@ def fetch_longest_visit(client, target, date_range):
             field_name=d, string_filter=Filter.StringFilter(value=best[d])))
         for d in LONGEST_DIMS]))
     detail = report(client, target, metrics=["screenPageViews", "userEngagementDuration"],
-                    date_range=date_range, dimension_filter=pin)
+                    date_range=date_range, dimension_filter=pin, exclude_foreign=False)
     d0 = detail[0] if detail else {}
 
     source = best["sessionSource"]
@@ -435,6 +499,7 @@ def daily_series(client, target, age, days, from_start=False):
         day = first if from_start else date.fromisoformat(min(got))
         end = max(date.fromisoformat(max(got)), datetime.now(KST).date() - timedelta(days=age))
         stored = prior_daily(target.key)
+        seen = foreign_bot_cells(client, target) if target.drop_foreign_bots else {}
         while day <= end:
             k = day.isoformat()
             r = got.get(k)
@@ -442,7 +507,7 @@ def daily_series(client, target, age, days, from_start=False):
                 row = {"date": k, "users": int(r["activeUsers"]), "sessions": int(r["sessions"]),
                        "views": int(r["screenPageViews"])}
             else:
-                s = stored.get(k) or {}
+                s = {} if k in seen else stored.get(k) or {}
                 row = {"date": k, "users": int(s.get("users", 0)), "sessions": int(s.get("sessions", 0)),
                        "views": int(s.get("views", 0))}
                 if (row["users"] or row["sessions"] or row["views"]) and (target.key, k) not in _kept_logged:
@@ -479,6 +544,10 @@ def fetch(client, target, age=1, include_long=True):
         "sessions": int(yday["sessions"]),
         "views": int(yday["screenPageViews"]),
     }
+
+    if target.drop_foreign_bots:
+        everyone = totals(client, target, day_range(age), ["sessions"], exclude_foreign=False)
+        data["excludedSessions"] = max(0, int(everyone["sessions"] - yday["sessions"]))
 
     per_user = [(d["views"] / d["users"] if d["users"] else 0.0) for d in data["daily"]]
     pu_value = per_user[-1] if per_user else 0.0
@@ -608,6 +677,9 @@ def fetch(client, target, age=1, include_long=True):
             sources.append(entry)
     data["ydaySources"] = sources
     data["ydayUnresolved"] = unresolved
+
+    if target.split_hosts:
+        data["weekSources"] = fetch_week_sources(client, target, age)
 
     data["_scope"] = target.label
     data["_priorSources"] = sorted({
@@ -914,6 +986,27 @@ def fetch_game_events(client, target, date_range):
     return games
 
 
+def fetch_week_sources(client, target, age):
+    week = (f"{age + WEEK - 1}daysAgo", f"{age}daysAgo")
+    started = FilterExpression(and_group=FilterExpressionList(expressions=[
+        any_of("eventName", START_EVENTS), any_of("customEvent:game", GAME_NAMES)]))
+
+    def people(dimension_filter=None):
+        return {r["sessionSource"]: int(r["totalUsers"]) for r in report(
+            client, target, dimensions=["sessionSource"], metrics=["totalUsers"],
+            date_range=week, dimension_filter=dimension_filter, limit=500)
+            if r["sessionSource"] not in UNRESOLVED_SOURCES}
+
+    try:
+        users, starts = people(), people(started)
+    except Exception as err:  # noqa: BLE001
+        print(f"  {target.key}: 출처별 게임 시작 조회 실패, 건너뜁니다: {type(err).__name__}", file=sys.stderr)
+        return []
+    rows = [{"name": SOURCE_LABELS.get(name, name), "users": n, "starts": starts.get(name, 0)}
+            for name, n in users.items() if n]
+    return sorted(rows, key=lambda r: (-r["starts"], -r["users"], r["name"]))
+
+
 def game_stats(d):
     top = next((m for m in MILESTONE_STEPS if d.get(f"play_{m}")), None)
     return {"start": max((d.get(e, 0) for e in START_EVENTS), default=0), "save": d.get("save_created", 0),
@@ -1126,7 +1219,8 @@ def fetch_feedback(creds, sheet_id):
 
 HISTORY_KEEP = ("yesterday", "baseline", "ydayPages", "ydaySites",
                 "ydaySources", "ydayUnresolved", "ydayHours", "insights", "confirmed",
-                "longest", "games", "hourPattern", "settled")
+                "longest", "games", "hourPattern", "settled",
+                "excludedSessions", "weekSources")
 
 
 def snapshot_shape(data, updated_at=None):
