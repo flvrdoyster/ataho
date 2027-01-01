@@ -166,13 +166,13 @@ window.sweepEnding = (function () {
         person(ctx, ENDING_HOSTESS_COL, hostess);
         ctx.drawImage(masterImg, 0, 0, 32, 64, master.x * T + 8, master.y * T, 32, 64);
 
-        sprite(ctx, started ? 384 : 288, 112, 48, 32, 18, 22);
-        sprite(ctx, started ? 384 : 336, 112, 48, 32, 30, 22);
-        sprite(ctx, started ? 32 : 0, 144, 32, 32, 22.5, 22);
-        stack(ctx, plates, 8, 48, 64, 48, 20, 21);
-        sprite(ctx, plateEmpty ? 48 : 0, 64, 48, 48, 24, 21);
-        sprite(ctx, 0, 112, 48, 32, 26, 21.75);
-        stack(ctx, mugs, 6, 0, 112, 32, 28, 22);
+        sprite(ctx, started ? 384 : 288, 112, 48, 32, 18.25, 21.9375);
+        sprite(ctx, started ? 384 : 336, 112, 48, 32, 30.0625, 21.9375);
+        sprite(ctx, started ? 32 : 0, 144, 32, 32, 22.6875, 21.8125);
+        stack(ctx, plates, 8, 48, 64, 48, 20.3125, 20.8125);
+        sprite(ctx, plateEmpty ? 48 : 0, 64, 48, 48, 24, 20.8125);
+        sprite(ctx, 0, 112, 48, 32, 25.6875, 21.5);
+        stack(ctx, mugs, 6, 0, 112, 32, 27.625, 22);
     }
 
     // 말풍선이 머리 바로 위에 오는 높이

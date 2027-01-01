@@ -75,6 +75,8 @@
 }
 
 #dynamic-modal ul {
+    display: flex;
+    gap: 1em;
     width: max-content;
     max-height: none;
     margin: 0 auto;
@@ -103,6 +105,9 @@
     top: 50%;
     font-size: 0.75em;
     line-height: 1;
+    color: #ffc31f;
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
     transform: translateY(-50%);
 }
 
@@ -110,15 +115,7 @@
 #dynamic-modal li a::after {
     content: '';
     position: absolute;
-    inset: 0 -12px;
-}
-
-#dynamic-modal li:first-child a::after {
-    top: -12px;
-}
-
-#dynamic-modal li:last-child a::after {
-    bottom: -10px;
+    inset: -12px -8px -10px;
 }
 
 #dynamic-modal .modal-content::before,

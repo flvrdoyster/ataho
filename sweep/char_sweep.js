@@ -943,6 +943,13 @@ function playerOnAction(actionType) {
     else stopping = true;
 }
 
+// 선택지가 좌우로 놓여 있어 좌우 키로도 고른다
+window.addEventListener('keydown', (e) => {
+    if (interactionState !== 'MENU') return;
+    if (e.key === 'ArrowLeft') handleModalNav(-1);
+    if (e.key === 'ArrowRight') handleModalNav(1);
+});
+
 // 뒤로 가기로 복원되면 페이드아웃된 화면에 멈춰 있게 된다
 window.addEventListener('pageshow', (e) => {
     if (e.persisted && exiting) window.location.reload();
