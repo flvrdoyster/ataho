@@ -95,12 +95,15 @@
       오이스터가 에디터로 직접 재현해 `o_6`~`o_12`로 추가 (2026-07-16). `calc_minsteps.js`로
       전부 minSteps 계산 완료(55/49/45/47/51/47/41) — 원작 재현 방 총 12개 ✔
     - `calc_minsteps.js`/`stages.js`에 `hamiltonian`(해밀턴 경로 여부) 필드 추가 —
-      되밟기 α=0이면 true. `o_1`/`o_3`만 false(각 1칸 되밟기 필요), 나머지 10개는 true.
+      되밟기 α=0이면 true.
       `stage_editor.html`의 `serialize()`도 이 필드를 보존하도록 함께 수정 (2026-07-16) ✔
     - 오이스터가 에디터로 `o_13`~`o_16` 4개 방 추가 (2026-07-16). `calc_minsteps.js`로
-      minSteps/hamiltonian 계산 완료(56/true, 46/false, 26/true, 47/true) ✔
-    - `o_17`~`o_19` 3개 방 추가 (2026-07-17), minSteps/hamiltonian 계산 완료
-      (46/false, 55/true, 50/true) — 원작 재현 방 총 19개 ✔
+      minSteps/hamiltonian 계산 완료 ✔
+    - `o_17`~`o_19` 3개 방 추가 (2026-07-17), minSteps/hamiltonian 계산 완료 ✔
+    - 원작 데이터와 대조해 20개 방 전부 일치시킴 (2027-01-01) — 빠져 있던 `o_20` 추가, `o_1` 술통 위치 수정,
+      10개 방의 시작 칸을 (5,4)·(5,3)으로 수정. 원작의 방은 이 20개가 전부이고 모두 한붓그리기가 된다 ✔
+      - 근거: `suiko-web-v2`의 `original/kr/GENSE.FLD`에 든 `map2_20j.cns`~`map2_39j.cns`와
+        `original/kr/HWANSE.EXE`의 20칸 추첨표(파일 오프셋 1107928). 시작 칸과 목표 걸음 수도 여기서 나온다
 - [x] **걸음 수 채점 & 보수**
   - 걸음 수 카운트 (`char_sweep.js` — `player.stepCount`, 성공 이동마다 +1, 스테이지 로드 시 리셋,
     `window.sweepGetStepCount()`로 조회) ✔
@@ -121,7 +124,7 @@
     - 최단 걸음 수를 넘기면 그로부터 `MASTER_OVERSHOOT_STEPS`(2)걸음 더 걸었을 때 등장,
       이후 방을 마칠 때까지 그 자리 고정 — `ref2.mov` 재검증(방2 t≈76~82s, 아타호 반응
       대사 + 문 앞 등장 프레임)으로 확인한 규칙
-    - 등장 위치: 스폰 칸(`{cx:5,cy:5}`) 바로 아래 문 칸, `doorWorldPos()`
+    - 등장 위치: `CHAR_CONFIG.DOOR_CELL`(`{cx:5,cy:5}`) 바로 아래 문 칸, `doorWorldPos()`. 시작 칸이 방마다 달라도 문은 고정
     - 대사 큐(`queueSay([{text, speaker}, ...])`) 추가 — 말풍선 하나가 닫혀야(자동
       2초 또는 수동 스킵) 다음 줄이 뜨는 순차 재생. `char_sweep.js`의
       `advanceDialogueQueue()`를 매 프레임 호출

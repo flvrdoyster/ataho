@@ -34,6 +34,7 @@ const CHAR_CONFIG = {
     EXIT_URL: '../index.html',
     MASTER_SRC: 'master_all.png',  // 페이지(sweep/) 기준 상대 경로, 32x64 2프레임(정면/뒷모습) 가로 배치
     MASTER_LEAVE_DELAY: 0.6,       // 뒷모습으로 돌아선 뒤 사라지기까지 대기(s)
+    DOOR_CELL: { cx: 5, cy: 5 },
     DOOR_SFX: 'door.mp3',          // 술집주인 등장/퇴장 공용 효과음
 
     // 대사 타이밍 — 그 방의 최단 걸음 수(minSteps) 기준 상대 걸음(±)에 도달하면 발동
@@ -160,15 +161,15 @@ function setFadeOpacity(v) {
     if (fadeEl) fadeEl.style.opacity = String(v);
 }
 
-// 문(스폰 칸 바로 아래) 월드 픽셀 좌표 — 술집주인이 서는 자리.
+// 문(DOOR_CELL 바로 아래) 월드 픽셀 좌표 — 술집주인이 서는 자리.
 function doorWorldPos() {
     const org = window.GRID_ORIGIN || { x: 0, y: 0 };
     const cellTiles = window.GRID_CELL_TILES || 1;
     const cell = cellPx();
-    const spawn = (window.sweepStage && window.sweepStage.getSpawnCell) ? window.sweepStage.getSpawnCell() : { cx: 5, cy: 5 };
+    const { cx, cy } = CHAR_CONFIG.DOOR_CELL;
     return {
-        x: (org.x + spawn.cx * cellTiles) * CONFIG.TILE_SIZE + cell / 2,
-        y: (org.y + (spawn.cy + 1) * cellTiles) * CONFIG.TILE_SIZE
+        x: (org.x + cx * cellTiles) * CONFIG.TILE_SIZE + cell / 2,
+        y: (org.y + (cy + 1) * cellTiles) * CONFIG.TILE_SIZE
     };
 }
 

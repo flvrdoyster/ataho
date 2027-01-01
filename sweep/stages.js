@@ -56,7 +56,7 @@ window.SWEEP_OBSTACLES = {
 };
 
 window.SWEEP_STAGES = [
-    { id: "o_1", spawn: { cx: 5, cy: 5 }, minSteps: 51, hamiltonian: false, obstacles: [
+    { id: "o_1", spawn: { cx: 5, cy: 5 }, minSteps: 49, hamiltonian: true, obstacles: [
             { cx: 2, cy: 1, stamp: "포대1" },
             { cx: 9, cy: 1, stamp: "포대1" },
             { cx: 3, cy: 1, stamp: "포대2" },
@@ -71,9 +71,10 @@ window.SWEEP_STAGES = [
             { cx: 4, cy: 4, stamp: "세운술통" },
             { cx: 3, cy: 4, stamp: "세운술통" },
             { cx: 2, cy: 4, stamp: "세운술통" },
-            { cx: 2, cy: 3, stamp: "세운술통" }
+            { cx: 1, cy: 4, stamp: "세운술통" },
+            { cx: 1, cy: 3, stamp: "세운술통" }
         ] },
-    { id: "o_2", spawn: { cx: 5, cy: 5 }, minSteps: 54, hamiltonian: true, obstacles: [
+    { id: "o_2", spawn: { cx: 5, cy: 3 }, minSteps: 54, hamiltonian: true, obstacles: [
             { cx: 5, cy: 0, stamp: "세운술통" },
             { cx: 1, cy: 2, stamp: "세운술통" },
             { cx: 1, cy: 3, stamp: "세운술통" },
@@ -86,7 +87,7 @@ window.SWEEP_STAGES = [
             { cx: 3, cy: 1, stamp: "포대1" },
             { cx: 3, cy: 4, stamp: "술박스" }
         ] },
-    { id: "o_3", spawn: { cx: 5, cy: 5 }, minSteps: 50, hamiltonian: false, obstacles: [
+    { id: "o_3", spawn: { cx: 5, cy: 4 }, minSteps: 49, hamiltonian: true, obstacles: [
             { cx: 2, cy: 0, stamp: "술박스" },
             { cx: 1, cy: 2, stamp: "세운술통" },
             { cx: 1, cy: 3, stamp: "세운술통" },
@@ -154,7 +155,7 @@ window.SWEEP_STAGES = [
             { cx: 7, cy: 3, stamp: "세운술통" },
             { cx: 7, cy: 2, stamp: "세운술통" }
         ] },
-    { id: "o_6", spawn: { cx: 5, cy: 5 }, minSteps: 55, hamiltonian: true, obstacles: [
+    { id: "o_6", spawn: { cx: 5, cy: 3 }, minSteps: 55, hamiltonian: true, obstacles: [
             { cx: 3, cy: 1, stamp: "세운술통" },
             { cx: 4, cy: 1, stamp: "세운술통" },
             { cx: 9, cy: 1, stamp: "세운술통" },
@@ -184,7 +185,7 @@ window.SWEEP_STAGES = [
             { cx: 10, cy: 0, stamp: "술박스" },
             { cx: 0, cy: 5, stamp: "작은박스더미" }
         ] },
-    { id: "o_8", spawn: { cx: 5, cy: 5 }, minSteps: 45, hamiltonian: true, obstacles: [
+    { id: "o_8", spawn: { cx: 5, cy: 3 }, minSteps: 45, hamiltonian: true, obstacles: [
             { cx: 0, cy: 0, stamp: "포대1" },
             { cx: 0, cy: 1, stamp: "포대1" },
             { cx: 0, cy: 2, stamp: "포대1" },
@@ -226,7 +227,7 @@ window.SWEEP_STAGES = [
             { cx: 9, cy: 4, stamp: "술박스" },
             { cx: 1, cy: 4, stamp: "술박스" }
         ] },
-    { id: "o_10", spawn: { cx: 5, cy: 5 }, minSteps: 51, hamiltonian: true, obstacles: [
+    { id: "o_10", spawn: { cx: 5, cy: 4 }, minSteps: 51, hamiltonian: true, obstacles: [
             { cx: 6, cy: 0, stamp: "포대1" },
             { cx: 6, cy: 3, stamp: "포대1" },
             { cx: 4, cy: 1, stamp: "세운술통" },
@@ -262,7 +263,7 @@ window.SWEEP_STAGES = [
             { cx: 4, cy: 3, stamp: "포대1" },
             { cx: 5, cy: 2, stamp: "술박스" }
         ] },
-    { id: "o_12", spawn: { cx: 5, cy: 5 }, minSteps: 41, hamiltonian: true, obstacles: [
+    { id: "o_12", spawn: { cx: 5, cy: 4 }, minSteps: 41, hamiltonian: true, obstacles: [
             { cx: 8, cy: 2, stamp: "술박스" },
             { cx: 2, cy: 2, stamp: "술박스" },
             { cx: 8, cy: 3, stamp: "작은박스더미" },
@@ -288,7 +289,7 @@ window.SWEEP_STAGES = [
             { cx: 3, cy: 2, stamp: "세운술통" },
             { cx: 3, cy: 1, stamp: "세운술통" }
         ] },
-    { id: "o_13", spawn: { cx: 5, cy: 5 }, minSteps: 56, hamiltonian: true, obstacles: [
+    { id: "o_13", spawn: { cx: 5, cy: 3 }, minSteps: 56, hamiltonian: true, obstacles: [
             { cx: 10, cy: 0, stamp: "술박스" },
             { cx: 8, cy: 1, stamp: "술박스" },
             { cx: 6, cy: 1, stamp: "술박스" },
@@ -299,7 +300,7 @@ window.SWEEP_STAGES = [
             { cx: 9, cy: 4, stamp: "술박스" },
             { cx: 6, cy: 5, stamp: "술박스" }
         ] },
-    { id: "o_14", spawn: { cx: 5, cy: 5 }, minSteps: 46, hamiltonian: false, obstacles: [
+    { id: "o_14", spawn: { cx: 5, cy: 4 }, minSteps: 45, hamiltonian: true, obstacles: [
             { cx: 10, cy: 0, stamp: "작은박스더미" },
             { cx: 10, cy: 5, stamp: "술박스" },
             { cx: 0, cy: 5, stamp: "술박스" },
@@ -382,7 +383,7 @@ window.SWEEP_STAGES = [
             { cx: 2, cy: 1, stamp: "세운술통" },
             { cx: 1, cy: 1, stamp: "세운술통" }
         ] },
-    { id: "o_17", spawn: { cx: 5, cy: 5 }, minSteps: 46, hamiltonian: false, obstacles: [
+    { id: "o_17", spawn: { cx: 5, cy: 4 }, minSteps: 45, hamiltonian: true, obstacles: [
             { cx: 8, cy: 1, stamp: "세운술통" },
             { cx: 7, cy: 1, stamp: "세운술통" },
             { cx: 6, cy: 1, stamp: "세운술통" },
@@ -404,7 +405,7 @@ window.SWEEP_STAGES = [
             { cx: 10, cy: 0, stamp: "술박스" },
             { cx: 10, cy: 5, stamp: "작은박스더미" }
         ] },
-    { id: "o_18", spawn: { cx: 5, cy: 5 }, minSteps: 55, hamiltonian: true, obstacles: [
+    { id: "o_18", spawn: { cx: 5, cy: 3 }, minSteps: 55, hamiltonian: true, obstacles: [
             { cx: 4, cy: 5, stamp: "작은박스더미" },
             { cx: 0, cy: 5, stamp: "작은박스더미" },
             { cx: 4, cy: 4, stamp: "세운술통" },
@@ -432,5 +433,17 @@ window.SWEEP_STAGES = [
             { cx: 8, cy: 4, stamp: "세운술통" },
             { cx: 7, cy: 4, stamp: "세운술통" },
             { cx: 6, cy: 3, stamp: "포대2" }
+        ] },
+    { id: "o_20", spawn: { cx: 5, cy: 5 }, minSteps: 55, hamiltonian: true, obstacles: [
+            { cx: 4, cy: 1, stamp: "세운술통" },
+            { cx: 5, cy: 1, stamp: "세운술통" },
+            { cx: 6, cy: 1, stamp: "세운술통" },
+            { cx: 2, cy: 2, stamp: "작은박스더미" },
+            { cx: 8, cy: 2, stamp: "술박스" },
+            { cx: 8, cy: 3, stamp: "세운술통" },
+            { cx: 1, cy: 4, stamp: "세운술통" },
+            { cx: 2, cy: 4, stamp: "세운술통" },
+            { cx: 3, cy: 4, stamp: "세운술통" },
+            { cx: 6, cy: 4, stamp: "세운술통" }
         ] }
 ];
