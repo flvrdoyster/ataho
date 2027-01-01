@@ -154,6 +154,7 @@ class UIMuteButton {
         this.muted = !!opts.initialMuted;
         this._render();
 
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
         btn.addEventListener('click', () => this.toggle());
 
         (opts.parent || document.body).appendChild(btn);

@@ -131,7 +131,6 @@
     let soundEnabled = true;
     let jumpTouchBtn = null;          // 모바일 터치 점프 버튼(UITouchButton), 터치기기에서만 생성
     let gameOverScreenTimer = 0;      // isGameOver 후 화면 표시까지의 딜레이 카운터
-    let startTime = 0;
     let elapsedTime = 0; // in milliseconds
     let lastTimestamp = 0;
     let obstacles = [];
@@ -151,7 +150,7 @@
     let mapTileGrid = [];
 
     // --- 오디오 ---
-    let fallenSfx = null;  // HTMLAudioElement (1회성, file:// 환경 호환)
+    const fallenSfx = createAudio('fallen.mp3');  // HTMLAudioElement (1회성, file:// 환경 호환)
     const sfxRaw = {};     // id -> ArrayBuffer (XHR로 받은 원본, 제스처 전)
     const sfxBuffers = {}; // id -> AudioBuffer  (decode 완료, 재생 가능)
 
@@ -163,7 +162,7 @@
     // AudioContext — created once, unlocked on first user gesture
     let audioContext = null;
     let _audioUnlocked = false;
-    let _bgmPending = false; // 로드 완료 후 제스처 전이면 true → unlock 시 재생
+    let wantedBgmId = null;
 
     // --- 입력 상태 ---
     const inputState = {};
@@ -197,43 +196,14 @@
         return audioContext;
     }
 
-    // Audio Loading — loadeddata + timeout fallback
-    // canplaythrough는 모바일에서 네트워크 상태에 따라 매우 늦게 발화하거나 안 됨
-    function loadAudioFile(src, loop, volume) {
-        return new Promise((resolve) => {
-            const audio = new Audio();
-            audio.loop = loop;
-            audio.volume = volume;
-            audio.muted = true;
-            audio.preload = 'auto';
-
-            let resolved = false;
-            const done = () => {
-                if (resolved) return;
-                resolved = true;
-                resolve(audio);
-            };
-
-            audio.addEventListener('loadeddata', done, { once: true });
-            audio.addEventListener('error', () => {
-                console.warn(`Audio load failed: ${src}`);
-                if (!resolved) { resolved = true; resolve(null); }
-            }, { once: true });
-
-            audio.src = src;
-            audio.load();
-
-            // Fallback: resolve after 3s regardless (모바일 느린 네트워크 대응)
-            setTimeout(() => {
-                if (!resolved) {
-                    console.warn(`Audio load timeout, continuing: ${src}`);
-                    done();
-                }
-            }, 3000);
-        });
+    function createAudio(src) {
+        const audio = new Audio();
+        audio.muted = true;
+        audio.preload = 'auto';
+        audio.src = src;
+        return audio;
     }
 
-    // SFX Loading — XHR로 ArrayBuffer만 받아 저장, decode는 unlock 이후
     function loadSfxFile(id, src) {
         return new Promise((resolve) => {
             const xhr = new XMLHttpRequest();
@@ -242,6 +212,7 @@
             xhr.onload = () => {
                 if ((xhr.status === 200 || xhr.status === 0) && xhr.response) {
                     sfxRaw[id] = xhr.response;
+                    if (_audioUnlocked) decodeSfx(id);
                 } else {
                     console.warn(`SFX fetch failed (${xhr.status}): ${src}`);
                 }
@@ -252,20 +223,18 @@
         });
     }
 
-    // 유저 제스처 이후 호출 — AudioContext가 running 상태일 때 디코딩
-    function _decodePending() {
-        const ctx = getAudioContext();
-        const promises = Object.entries(sfxRaw).map(([id, buf]) => {
-            if (sfxBuffers[id]) return Promise.resolve();
-            return new Promise((resolve) => {
-                ctx.decodeAudioData(
-                    buf.slice(0), // slice: detach 방지
-                    (decoded) => { sfxBuffers[id] = decoded; resolve(); },
-                    (e) => { console.warn(`SFX decode failed: ${id}`, e); resolve(); }
-                );
-            });
-        });
-        return Promise.all(promises);
+    function decodeSfx(id) {
+        const raw = sfxRaw[id];
+        if (!raw) return;
+        delete sfxRaw[id];
+        getAudioContext().decodeAudioData(
+            raw,
+            (decoded) => {
+                sfxBuffers[id] = decoded;
+                if (wantedBgmId === id && activeBgmId !== id) playMusic(id);
+            },
+            (e) => { console.warn(`SFX decode failed: ${id}`, e); }
+        );
     }
 
     function unlockAudio() {
@@ -276,17 +245,9 @@
         const resumePromise = (actx.state !== 'running') ? actx.resume() : Promise.resolve();
         // Pre-warm HTMLAudioElements so iOS unblocks them
         resumePromise.then(() => {
-            if (fallenSfx) fallenSfx.play().then(() => fallenSfx.pause()).catch(() => { });
+            fallenSfx.play().then(() => fallenSfx.pause()).catch(() => { });
         });
-        
-        // 제스처 이후 SFX 디코딩 실행
-        _decodePending().then(() => {
-            // 로드 완료 후 제스처를 기다리던 경우 BGM 재생
-            if (_bgmPending) {
-                _bgmPending = false;
-                playMusic('bgm');
-            }
-        });
+        Object.keys(sfxRaw).forEach(decodeSfx);
     }
 
     // HUD 조립은 world/ui.js의 UIStat이 담당 (라벨/구분자 텍스트 + 숫자는 이미지 폰트).
@@ -336,6 +297,7 @@
 
     function playMusic(id, volume = 0.5) {
         stopMusic(); // Ensure any previous BGM is stopped
+        wantedBgmId = id;
 
         const buffer = sfxBuffers[id];
         if (!buffer) return;
@@ -370,14 +332,12 @@
             activeBgmGain = null;
         }
         activeBgmId = null;
+        wantedBgmId = null;
     }
 
     async function loadAudio() {
-        await Promise.all([
-            loadSfxFile('bgm', 'showdown_cut.mp3'),
-            loadSfxFile('overBgm', 'over.mp3')
-        ]);
-        fallenSfx = await loadAudioFile('fallen.mp3', false, 1.0);
+        await loadSfxFile('bgm', 'showdown_cut.mp3');
+        await loadSfxFile('overBgm', 'over.mp3');
     }
 
     // --- 맵 ---
@@ -737,7 +697,6 @@
         stopMusic();
         if (fallenSfx) fallenSfx._playToken = (fallenSfx._playToken || 0) + 1;
         playMusic('bgm');
-        startTime = Date.now();
         elapsedTime = 0;
         lastTimestamp = 0;
 
@@ -1098,6 +1057,12 @@
         handleTouch(e);
     };
 
+    function clearInput() {
+        Object.keys(inputState).forEach(key => inputState[key] = false);
+        inputState.touchForce = 0;
+        if (ataho.actionState === STATE.JUMP_CHARGING) ataho.actionState = STATE.IDLE;
+    }
+
     // --- 게임 루프 ---
     function byFrame(timestamp) {
         requestAnimationFrame(byFrame);
@@ -1115,12 +1080,12 @@
         if (!isGameOver) gameUpdate(dt);
         renderWorld();
 
-        if (!isGameOver) elapsedTime = Date.now() - startTime;
+        if (!isGameOver) elapsedTime += dt * (1000 / 60);
         if (isGameOver) {
             const wasBelow = gameOverScreenTimer < GAME_OVER_SCREEN_DELAY;
             gameOverScreenTimer += dt;
             if (wasBelow && gameOverScreenTimer >= GAME_OVER_SCREEN_DELAY) {
-                if (activeBgmId !== 'overBgm') playMusic('overBgm');
+                if (wantedBgmId !== 'overBgm') playMusic('overBgm');
             }
         }
 
@@ -1136,6 +1101,7 @@
     // --- 초기화 ---
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', clearInput);
 
     document.getElementById('btn-continue').addEventListener('click', resetGame);
     document.getElementById('btn-home').addEventListener('click', () => { window.location.href = '../index.html'; });
@@ -1196,7 +1162,8 @@
         'color:#000;font-weight:bold', 'color:inherit'
     );
 
-    Promise.all([loadImages(), loadAudio()]).then(() => {
+    loadAudio();
+    loadImages().then(() => {
         // Pre-render red spike variant into offscreen canvas to avoid per-frame filter cost
         if (images.beamSpike) {
             const offCanvas = document.createElement('canvas');
@@ -1213,16 +1180,7 @@
             images.beamMidPattern = ctx.createPattern(images.beamMid, 'repeat-y');
         }
 
-        console.log('모든 이미지, 폰트, 오디오 로드 완료. 게임 시작!');
-
-        startTime = Date.now();
-
-        // 유저 제스처가 이미 있었으면 즉시 재생, 없으면 unlock 시점에 재생
-        if (_audioUnlocked) {
-            playMusic('bgm');
-        } else {
-            _bgmPending = true;
-        }
+        playMusic('bgm');
 
         byFrame();
     }).catch(error => {
