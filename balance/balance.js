@@ -48,7 +48,8 @@
         COURSE: {
             CLEAR_START: 10,
             CLEAR_END: 10,
-            BEAM_END_OFFSET: 48
+            BEAM_END_OFFSET: 48,
+            SPIKE_LIFT: 4
         }
     };
 
@@ -640,7 +641,7 @@
     function drawObstacles() {
         const spikeX = canvas.width / 2 - images.beamSpike.width / 2;
         obstacles.forEach(tile => {
-            const drawY = startLineY() + (tile + 1) * TILE_SIZE;
+            const drawY = startLineY() + (tile + 1) * TILE_SIZE - CONFIG.COURSE.SPIKE_LIFT;
             if (drawY <= -images.beamSpike.height || drawY >= canvas.height) return;
             ctx.drawImage(tile === ataho.tile ? images.beamSpikeRed : images.beamSpike, spikeX, drawY);
         });
