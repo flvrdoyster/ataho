@@ -46,10 +46,10 @@ function exposeInternals() {
     const end = source.lastIndexOf('})();');
     return source.slice(0, end) + `
         window.game = {
-            ataho, obstacles, inputState, records, CONFIG, COURSES, startCourse, generateObstacles,
+            ataho, obstacles, recordStats, inputState, records, CONFIG, COURSES, startCourse, generateObstacles,
             get mode() { return mode; },
             get course() { return course; },
-            get bgm() { return activeBgm && { id: activeBgm.id, volume: activeBgm.gain.gain.value }; },
+            get bgm() { return activeBgm && { id: activeBgm.id, volume: activeBgm.gain.gain.value, loop: activeBgm.source.loop }; },
             fallenSfx
         };
     ` + source.slice(end);
@@ -96,9 +96,12 @@ class Game {
     panel() {
         return this.eval(() => {
             const panel = document.querySelector('.ui-panel');
+            const nums = Object.values(window.game ? window.game.recordStats : {}).flatMap(s => s.nums);
+            const textOf = el => el.tagName === 'CANVAS' ? nums.find(n => n.el === el).text
+                : el.children.length ? [...el.children].map(textOf).join('') : el.textContent;
             return panel && {
                 text: panel.innerText.replace(/\s+/g, ' ').trim(),
-                items: [...panel.querySelectorAll('button')].map(b => [...b.children].map(c => c.textContent))
+                items: [...panel.querySelectorAll('button')].map(b => [...b.children].map(textOf))
             };
         });
     }
@@ -135,7 +138,7 @@ class Game {
         await this.down('ArrowDown');
         await this.frames(30);
         await this.up('ArrowDown');
-        await this.frames(100);
+        await this.frames(120);
     }
 
     async fall(key = 'ArrowRight') {
@@ -163,9 +166,9 @@ test('처음에는 네 코스만 고를 수 있다', async open => {
 });
 
 test('기록이 있으면 시간과 무한이 보인다', async open => {
-    const g = await open({ records: { times: { beginner: 65000, expert: 130000 }, endless: 57, hasStone: false } });
+    const g = await open({ records: { times: { beginner: 65000, expert: 130000 }, endless: 57 } });
     const { items } = await g.panel();
-    check(items.map(i => i.join(' ')).join() === '초급 01:05,중급,상급,최상급 02:10,무한 57,그만둔다', '항목이 다르다', items);
+    check(items.map(i => i.join(' ')).join() === '초급 01:05,중급,상급,최상급 02:10,무한 57걸음,그만둔다', '항목이 다르다', items);
 });
 
 test('키보드로 코스를 고른다', async open => {
@@ -186,50 +189,33 @@ test('떨어지면 실패 창이 나오고 다시 도전하거나 돌아간다',
     check(await g.panel() === null, '창이 바로 떴다');
     await g.frames(100);
     const { text } = await g.panel();
-    check(text === '「유감이네요 그럼 다음에 다시 다시 도전한다 때려치운다', '실패 창이 다르다', text);
-    await g.choose('다시 도전한다');
+    check(text === '「유감이네요 그럼 다음에 다시 다시 도전 그만둔다', '실패 창이 다르다', text);
+    await g.choose('다시 도전');
     let s = await g.state();
     check(s.mode === 'play' && s.course === '중급' && s.tile === 0 && Math.abs(s.lean) < 5, '처음부터 시작하지 않았다', s);
     await g.fall('ArrowLeft');
     await g.frames(100);
-    await g.choose('때려치운다');
+    await g.choose('그만둔다');
     check((await g.panel()).text.includes('최상급'), '코스 선택으로 돌아가지 않았다');
 });
 
-test('코스마다 원작 대사와 상품이 나온다', async open => {
+test('코스마다 원작 대사가 나온다', async open => {
     const g = await open();
-    for (const [id, line, reward] of [
-        ['beginner', '「호오…뭐 이 정도면 클리어는 당연하겠죠', '１００Ｇ를 받았다'],
-        ['intermediate', '「호오…제법이군요… 감투상을 드리지요！', '「회복의 두루마리」를 받았다'],
-        ['advanced', '「이렇게 대단할 수가 상품을 드리지요！', '「탈출의 두루마리」를 받았다']
+    for (const [id, line] of [
+        ['beginner', '「호오… 뭐 이 정도면 클리어는 당연하겠죠'],
+        ['intermediate', '「호오… 제법이군요…'],
+        ['advanced', '「이렇게 대단할 수가'],
+        ['expert', '「오우！ 원더풀！ 믿을 수 없군요']
     ]) {
         await g.finish(id);
         const { text } = await g.panel();
-        check(text.startsWith(`${line} ${reward} 시간`), `${id} 클리어 창이 다르다`, text);
+        check(text.startsWith(`${line} 시간`), `${id} 클리어 창이 다르다`, text);
     }
-});
-
-test('최상급은 상품을 고르고, 마수석은 한 번만 나온다', async open => {
-    const g = await open();
-    const pick = async (label, expected) => {
-        await g.finish('expert');
-        const { text } = await g.panel();
-        check(text.startsWith('「오우！ 원더풀！ 믿을 수 없군요 이 중에서 맘에 드는 걸 하나만 골라 가세요'), '상품 대사가 다르다', text);
-        await g.choose(label);
-        const after = (await g.panel()).text;
-        check(after.startsWith(`「오우！ 원더풀！ 믿을 수 없군요 ${expected}시간`), `${label} 결과가 다르다`, after);
-    };
-    await pick('회복의 두루마리', '「회복의 두루마리」를 받았다 ');
-    await pick('탈출의 두루마리', '「탈출의 두루마리」를 받았다 ');
-    await pick('필요없다', '');
-    await pick('마수석', '「마수석」을 입수했다 ');
-    await pick('１０００Ｇ', '１０００Ｇ를 받았다 ');
 });
 
 test('최상급을 깨면 무한이 열리고 새로고침해도 남는다', async open => {
     const g = await open();
     await g.finish('expert');
-    await g.choose('필요없다');
     await g.choose('그만둔다');
     check((await g.panel()).text.includes('무한'), '무한이 없다');
     await g.page.reload();
@@ -238,7 +224,7 @@ test('최상급을 깨면 무한이 열리고 새로고침해도 남는다', asy
 });
 
 test('더 좋은 기록만 저장한다', async open => {
-    const g = await open({ records: { times: { beginner: 100, intermediate: 999000 }, endless: 50, hasStone: false } });
+    const g = await open({ records: { times: { beginner: 100, intermediate: 999000 }, endless: 50 } });
     await g.finish('beginner');
     await g.finish('intermediate');
     await g.start('endless', { tile: 30, steady: false });
@@ -532,7 +518,7 @@ test('거리 표시와 평균대 끝이 코스에 맞는다', async open => {
     check(await hud() === 2, '시간과 거리만 보여야 한다');
 });
 
-test('배경음악과 낙하 소리가 상황에 맞게 바뀐다', async open => {
+test('배경음악, 낙하 소리, 결승 팡파레가 상황에 맞게 바뀐다', async open => {
     const g = await open();
     await g.press('Enter');
     const bgm = async id => {
@@ -555,7 +541,16 @@ test('배경음악과 낙하 소리가 상황에 맞게 바뀐다', async open =
         .catch(() => { throw new Error('낙하 소리가 나지 않았다'); });
     await g.frames(100);
     await bgm('overBgm');
-    await g.choose('다시 도전한다');
+    await g.choose('다시 도전');
+    check((await bgm('bgm')).loop, '배경음악이 반복되지 않는다');
+    await g.start('beginner', { tile: 82 });
+    await g.down('ArrowDown');
+    await g.frames(30);
+    await g.up('ArrowDown');
+    check(!(await bgm('clear')).loop, '팡파레가 반복된다');
+    check(await g.panel() === null, '팡파레가 끝나기 전에 창이 떴다');
+    await g.frames(120);
+    check(await g.panel() !== null, '클리어 창이 뜨지 않았다');
     await bgm('bgm');
 });
 
@@ -565,7 +560,7 @@ test('저장소를 못 쓰는 브라우저에서도 열린다', async open => {
         allowErrors: true
     });
     await g.finish('beginner');
-    check((await g.panel()).text.includes('１００Ｇ를 받았다'), '클리어 창이 뜨지 않았다');
+    check((await g.panel()).text.includes('클리어는 당연하겠죠'), '클리어 창이 뜨지 않았다');
     check(g.errors.every(e => e === '막힘'), '다른 오류가 났다', g.errors);
 });
 

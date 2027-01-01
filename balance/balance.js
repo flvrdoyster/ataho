@@ -56,18 +56,15 @@
     const COURSES = {
         beginner: {
             id: 'beginner', label: '초급', length: 84, chance: 1 / 4, maxRun: 1,
-            clearLine: '「호오…뭐 이 정도면\n클리어는 당연하겠죠',
-            reward: '１００Ｇ를 받았다'
+            clearLine: '「호오… 뭐 이 정도면\n클리어는 당연하겠죠'
         },
         intermediate: {
             id: 'intermediate', label: '중급', length: 105, chance: 1 / 3, maxRun: 2,
-            clearLine: '「호오…제법이군요…\n감투상을 드리지요！',
-            reward: '「회복의 두루마리」를 받았다'
+            clearLine: '「호오… 제법이군요…'
         },
         advanced: {
             id: 'advanced', label: '상급', length: 126, chance: 1 / 3, maxRun: 3,
-            clearLine: '「이렇게 대단할 수가\n상품을 드리지요！',
-            reward: '「탈출의 두루마리」를 받았다'
+            clearLine: '「이렇게 대단할 수가'
         },
         expert: {
             id: 'expert', label: '최상급', length: 147, chance: 1 / 2, maxRun: 3,
@@ -116,7 +113,7 @@
     const TOUCH_LOWER_ZONE = 0.75;
 
     const FALL_TIME = 30;
-    const RESULT_SCREEN_DELAY = 90;
+    const RESULT_SCREEN_DELAY = { fallen: 90, finished: 114 };
 
     // --- 게임 상태 ---
     let mode = 'select';              // 'select' | 'play' | 'fallen' | 'finished'
@@ -168,7 +165,7 @@
 
     // --- 오디오 ---
     const BGM_VOLUME = 0.5;
-    const BGM_PATHS = { bgm: 'showdown_cut.mp3', overBgm: 'over.mp3' };
+    const BGM_PATHS = { bgm: 'showdown_cut.mp3', overBgm: 'over.mp3', clear: 'clear.mp3' };
 
     const fallenSfx = new Audio();
     fallenSfx.muted = true;
@@ -243,7 +240,7 @@
 
         const source = actx.createBufferSource();
         source.buffer = bgmBuffers[id];
-        source.loop = true;
+        source.loop = id !== 'clear';
         source.connect(gain);
         activeBgm = { id, source, gain };
 
@@ -275,6 +272,9 @@
     const hudDist = new UIStat(['거리 ', { num: true }, '/', { num: true }]);
     const hudDistEndless = new UIStat(['거리 ', { num: true }]);
     const clearTime = new UIStat(['시간 ', { num: true }, ':', { num: true }]);
+    const recordStats = Object.fromEntries(Object.keys(COURSES).map(id =>
+        [id, new UIStat(id === 'endless' ? [{ num: true }, '걸음'] : [{ num: true }, ':', { num: true }])]
+    ));
     const hudEl = document.getElementById('hud');
     document.getElementById('hud-stats').append(hudTime.el, hudDist.el, hudDistEndless.el);
     hudEl.style.visibility = 'visible';
@@ -513,9 +513,9 @@
 
     function loadRecords() {
         try {
-            return { times: {}, endless: 0, hasStone: false, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) };
+            return { times: {}, endless: 0, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) };
         } catch (e) {
-            return { times: {}, endless: 0, hasStone: false };
+            return { times: {}, endless: 0 };
         }
     }
 
@@ -555,6 +555,7 @@
         if (!best || elapsedTime < best) records.times[course.id] = Math.round(elapsedTime);
         saveRecords();
         endPlay('finished');
+        playMusic('clear');
     }
 
     function finishFall() {
@@ -701,11 +702,7 @@
             const name = document.createElement('span');
             name.textContent = label;
             btn.appendChild(name);
-            if (record) {
-                const value = document.createElement('span');
-                value.textContent = record;
-                btn.appendChild(value);
-            }
+            if (record) btn.appendChild(record);
             btn.addEventListener('click', onSelect);
             actionsEl.appendChild(btn);
             return btn;
@@ -725,9 +722,12 @@
         if (menu && menu.idx >= 0) menu._place(menu.buttons[menu.idx]);
     }
 
-    function recordLabel({ id }) {
-        if (id === 'endless') return records.endless ? String(records.endless) : '';
-        return records.times[id] ? formatTime(records.times[id]).join(':') : '';
+    function recordStat({ id }) {
+        const endless = id === 'endless';
+        const best = endless ? records.endless : records.times[id];
+        if (!best) return null;
+        recordStats[id].setNums(...(endless ? [best] : formatTime(best)));
+        return recordStats[id].el;
     }
 
     function openSelect() {
@@ -739,58 +739,36 @@
         openPanel({
             lines: ['「여긴 동작수련을 하는 곳\n시험삼아 해보고 가시죠？'],
             actions: [
-                ...courses.map(c => ({ label: c.label, record: recordLabel(c), onSelect: () => startCourse(c) })),
+                ...courses.map(c => ({ label: c.label, record: recordStat(c), onSelect: () => startCourse(c) })),
                 { label: '그만둔다', onSelect: () => { window.location.href = '../index.html'; } }
             ],
             vertical: true
         });
     }
 
-    function openRetry(lines, quitLabel) {
+    function openRetry(lines) {
         openPanel({
             lines,
             actions: [
-                { label: '다시 도전한다', onSelect: () => startCourse(course) },
-                { label: quitLabel, onSelect: openSelect }
+                { label: '다시 도전', onSelect: () => startCourse(course) },
+                { label: '그만둔다', onSelect: openSelect }
             ]
         });
     }
 
-    function openClear(reward) {
+    function openClear() {
         clearTime.setNums(...formatTime(elapsedTime));
-        openRetry([course.clearLine, reward, clearTime.el].filter(Boolean), '그만둔다');
-    }
-
-    function takeStone() {
-        records.hasStone = true;
-        saveRecords();
-        openClear('「마수석」을 입수했다');
-    }
-
-    function openExpertReward() {
-        openPanel({
-            lines: [course.clearLine, '이 중에서 맘에 드는 걸\n하나만 골라 가세요'],
-            actions: [
-                { label: '회복의 두루마리', onSelect: () => openClear(COURSES.intermediate.reward) },
-                { label: '탈출의 두루마리', onSelect: () => openClear(COURSES.advanced.reward) },
-                records.hasStone
-                    ? { label: '１０００Ｇ', onSelect: () => openClear('１０００Ｇ를 받았다') }
-                    : { label: '마수석', onSelect: takeStone },
-                { label: '필요없다', onSelect: () => openClear() }
-            ],
-            vertical: true
-        });
+        openRetry([course.clearLine, clearTime.el]);
     }
 
     function openResult() {
         if (mode === 'fallen') {
             playMusic('overBgm');
-            openRetry(['「유감이네요\n그럼 다음에 다시'], '때려치운다');
-        } else if (course === COURSES.expert) {
-            openExpertReward();
-        } else {
-            openClear(course.reward);
+            openRetry(['「유감이네요\n그럼 다음에 다시']);
+            return;
         }
+        playMusic('bgm');
+        openClear();
     }
 
     // --- 디버그 패널 ---
@@ -925,7 +903,7 @@
             generateObstacles();
         } else if (mode !== 'select' && !activePanel) {
             resultScreenTimer += dt;
-            if (resultScreenTimer >= RESULT_SCREEN_DELAY) openResult();
+            if (resultScreenTimer >= RESULT_SCREEN_DELAY[mode]) openResult();
         }
 
         renderWorld();
@@ -977,7 +955,8 @@
     );
 
     Object.keys(BGM_PATHS).forEach(loadBgm);
-    loadImages().then(() => {
+    const recordNums = Object.values(recordStats).flatMap(stat => stat.nums);
+    Promise.all([loadImages(), ...recordNums.map(num => num._loaded)]).then(() => {
         const redSpike = document.createElement('canvas');
         redSpike.width = images.beamSpike.width;
         redSpike.height = images.beamSpike.height;
