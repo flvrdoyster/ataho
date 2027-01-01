@@ -746,11 +746,11 @@
         });
     }
 
-    function openRetry(lines) {
+    function openEnd(lines, label, nextCourse) {
         openPanel({
             lines,
             actions: [
-                { label: '다시 도전', onSelect: () => startCourse(course) },
+                { label, onSelect: () => startCourse(nextCourse) },
                 { label: '그만둔다', onSelect: openSelect }
             ]
         });
@@ -758,13 +758,13 @@
 
     function openClear() {
         clearTime.setNums(...formatTime(elapsedTime));
-        openRetry([course.clearLine, clearTime.el]);
+        openEnd([course.clearLine, clearTime.el], '다음 단계', FINITE_COURSES[FINITE_COURSES.indexOf(course) + 1] || COURSES.endless);
     }
 
     function openResult() {
         if (mode === 'fallen') {
             playMusic('overBgm');
-            openRetry(['「유감이네요\n그럼 다음에 다시']);
+            openEnd(['「유감이네요\n그럼 다음에 다시'], '다시 도전', course);
             return;
         }
         playMusic('bgm');

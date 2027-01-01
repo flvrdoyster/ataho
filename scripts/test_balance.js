@@ -223,6 +223,19 @@ test('최상급을 깨면 무한이 열리고 새로고침해도 남는다', asy
     check((await g.panel()).text.includes('무한'), '새로고침 뒤 무한이 사라졌다');
 });
 
+test('깨면 다음 단계로 이어지고, 최상급 다음은 무한이다', async open => {
+    const g = await open();
+    await g.finish('beginner');
+    for (const next of ['중급', '상급', '최상급', '무한']) {
+        const { items } = await g.panel();
+        check(items.join() === '다음 단계,그만둔다', '선택지가 다르다', items);
+        await g.choose('다음 단계');
+        const s = await g.state();
+        check(s.mode === 'play' && s.course === next && s.tile === 0, `${next}으로 이어지지 않았다`, s);
+        if (next !== '무한') await g.finish({ 중급: 'intermediate', 상급: 'advanced', 최상급: 'expert' }[next]);
+    }
+});
+
 test('더 좋은 기록만 저장한다', async open => {
     const g = await open({ records: { times: { beginner: 100, intermediate: 999000 }, endless: 50 } });
     await g.finish('beginner');
