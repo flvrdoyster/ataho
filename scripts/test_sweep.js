@@ -511,7 +511,7 @@ const SCREENS = [
     ['데스크톱', DESKTOP, false],
     ['작은 데스크톱 창', { viewport: { width: 1100, height: 620 } }, true],
     ['폰 세로', phone(390, 664), true],
-    ['작은 폰 세로', phone(360, 640), true],
+    ['작은 폰 세로', phone(320, 568), true],
     ['폰 가로', phone(844, 340), true]
 ];
 
@@ -544,6 +544,28 @@ for (const [name, context, minimap] of SCREENS) {
         await g.frames(2);
         check(await g.proceed(advance) === 'meal', '「그만 할래」가 눌리지 않았다', await g.state());
         check(await g.eval(() => document.getElementById('minimap-wrap').offsetWidth === 0), '술집에서 미니맵이 보인다');
+    });
+}
+
+for (const width of [320, 360, 375, 390]) {
+    test(`폭 ${width}에서 숫자가 길어도 위쪽 표시가 화면 안에 있다`, async open => {
+        const g = await open({ room: SMALL_ROOM, context: phone(width, 640) });
+        await g.start();
+        for (const money of [-1000, 9999]) {
+            for (const steps of [0, 888]) {
+                await g.eval(([money, steps]) => { totalMoney = money; player.stepCount = steps; }, [money, steps]);
+                await g.frames(80);
+                same(await g.hud(), { money: String(money), steps: String(steps) }, '숫자가 다르다');
+                const r = await g.eval(() => {
+                    const [hud, button] = ['#hud', '#hud button'].map(s => document.querySelector(s).getBoundingClientRect());
+                    return { hud: [hud.left, hud.right], button: [button.left, button.right], width: innerWidth };
+                });
+                check(r.hud[0] >= 0 && r.hud[1] <= r.width && r.button[1] <= r.hud[1], `${money}G, ${steps}걸음에서 넘친다`, r);
+                const muted = await g.eval(() => audioMuted);
+                await g.page.tap('#hud button');
+                check(await g.eval(() => audioMuted) === !muted, '음소거 버튼이 눌리지 않는다');
+            }
+        }
     });
 }
 

@@ -5,10 +5,33 @@
     width: fit-content;
 }
 
+/* 좁은 폰에서 숫자가 길어져도 화면을 넘지 않게 간격만 줄인다 */
+@media (max-width: 389px) {
+    #hud {
+        --ui-hud-item-gap: 16px;
+        border-left-width: 8px;
+        border-right-width: 8px;
+    }
+}
+
+@media (max-width: 359px) {
+    #hud {
+        --ui-hud-item-gap: 6px;
+    }
+
+    #hud .ui-stat {
+        gap: 2px;
+    }
+
+    #hud .ui-icon-btn {
+        width: 1em;
+    }
+}
+
 .hud-minus {
     width: 8px;
     height: 2px;
-    margin-right: -2px;
+    margin: 0 -2px 0 3px;
     background: #ff524a;
 }
 
