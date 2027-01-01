@@ -30,7 +30,11 @@ const CHAR_CONFIG = {
     SPRITE_OFFSET_Y: -16,   // 스프라이트를 판석보다 한 타일 위로 (발 위치 보정)
     STAGE_CLEAR_DELAY: 0.8, // 방 클리어 후 다음 방으로 넘어가기까지 대기(s)
     STAGE_FADE_DURATION: 0.3, // 스테이지 전환 페이드 인/아웃 각각 걸리는 시간(s)
-    MONEY_GOAL: 1000,       // 외상 술값
+    MONEY_COUNT_DURATION: 0.5, // 소지금 숫자가 바뀌는 시간(s)
+    MONEY_DROP_DURATION: 1.2,  // 술값을 낼 때 숫자가 내려가는 시간(s)
+    NEXT_DEBT_MIN: 800,        // 술값을 내고 남는 외상의 범위
+    NEXT_DEBT_MAX: 1200,
+    MEAL_DISCOUNT: 200,
     EXIT_URL: '../index.html',
     MASTER_SRC: 'master_all.png',  // 페이지(sweep/) 기준 상대 경로, 32x64 2프레임(정면/뒷모습) 가로 배치
     MASTER_LEAVE_DELAY: 0.6,       // 뒷모습으로 돌아선 뒤 사라지기까지 대기(s)
@@ -96,14 +100,16 @@ const DIALOGUE = {
             { text: '데엥!', speaker: 'ataho' }
         ]
     },
-    // 클리어 대사가 끝난 뒤, 다음 방으로 넘어가기 직전 — 누적 번 돈 기준 분기
+    // 클리어 대사가 끝난 뒤, 다음 방으로 넘어가기 직전에 나오는 대사
     next: {
         under: [
             { text: '외상 술값만큼 일하려면 멀었어\n다음 방으로 가세', speaker: 'master' },
             { text: '휴우… 아직 멀었나', speaker: 'ataho' }
         ],
-        over: [
-            { text: '이제 외상 술값만큼은\n일해 줬군', speaker: 'master' },
+        paid: [
+            { text: '이제 외상 술값만큼은\n일해 줬군', speaker: 'master' }
+        ],
+        finished: [
             { text: '좋아 청소는 끝일세\n술집으로 돌아가세', speaker: 'master' }
         ]
     },
@@ -113,13 +119,30 @@ const DIALOGUE = {
             { label: '좋아', action: 'continue' },
             { label: '그만 봐줘', action: 'quit' }
         ]
-    }
+    },
+    bill: (total, price) => [
+        { text: `자네 잘도 마시네\n전부 ${total}G이지만\n깎아서 ${price}G만 내게`, speaker: 'master' },
+        { text: `${price}G!?\n뭐, 뭔가 착각이겠지?`, speaker: 'ataho' },
+        { text: '무슨 소리야?\n이렇게 먹고 마셨잖아', speaker: 'master', charge: true },
+        { text: '미안하네만\n돈이 모자라는군…', speaker: 'ataho' }
+    ],
+    workMenu: {
+        title: '뭐라고!?\n그럼 몸으로 때워야지?',
+        items: [
+            { label: '알았네', action: 'continue' },
+            { label: '싫네', action: 'quit' }
+        ]
+    },
+    backToWork: [
+        { text: '좋아 그럼 됐어\n술창고로 따라오게나', speaker: 'master' }
+    ]
 };
 
 // ===== State =====
 let walkImg, sweepImg, masterImg;
 let bgm = null;
-let hudMoney, hudSteps;
+let hudMoney, hudMinus, hudSteps, hudRooms;
+let shownMoney, countFrom, countTo, countT;
 let minimapCanvas, minimapCtx, minimapWrap;
 let masterVisible = false;   // 술집주인이 이번 방 문 앞에 나타났는지
 let masterFrame = 0;         // 0: 정면, 1: 뒷모습(퇴장 중) — master_all.png의 가로 프레임 인덱스
@@ -130,7 +153,10 @@ let moneyAwarded = false;    // 이번 클리어의 보수를 이미 지급했�
 let fadeEl = null;
 let fadePhase = 'none';      // 'none' | 'out' | 'in' — 스테이지 전환 화면 페이드
 let fadeT = 0;
-let pendingStageIndex = null;
+let pendingEnding = false;
+let endingStep = 'meal';      // 'meal' | 'bill' | 'leave'
+let mealPrice = 0;
+const clearedRooms = new Set();   // 이번 바퀴에서 청소한 방
 let debtCleared = false;
 let exiting = false;
 
@@ -237,6 +263,7 @@ let dialogueOnComplete = null;
 function showLine(line) {
     if (line.sfx) playLineSfx(line.sfx);
     if (line.pay) awardStageMoney();
+    if (line.charge) window.sweepAddMoney(-mealPrice);
     window.sweepSay(line.text, line.speaker);
 }
 
@@ -263,6 +290,55 @@ function askToContinue() {
     openModal(DIALOGUE.quitMenu);
 }
 
+function askToWork() {
+    bubbleAnchorMaster = true;
+    openModal(DIALOGUE.workMenu);
+}
+
+// 내고 나면 외상이 정해진 범위에 들도록, 100G 단위 술값 중에서 고른다
+function pickMealPrice() {
+    const money = window.sweepGetTotalMoney();
+    const min = Math.ceil((money + CHAR_CONFIG.NEXT_DEBT_MIN) / 100);
+    const max = Math.floor((money + CHAR_CONFIG.NEXT_DEBT_MAX) / 100);
+    return (min + Math.floor(Math.random() * (max - min + 1))) * 100;
+}
+
+function updateEnding(dt) {
+    if (isInteracting()) return;
+    if (endingStep === 'meal') {
+        window.sweepEnding.update(dt);
+        if (!window.sweepEnding.done) return;
+        endingStep = 'bill';
+        queueSay(DIALOGUE.bill(mealPrice + CHAR_CONFIG.MEAL_DISCOUNT, mealPrice), askToWork);
+    } else if (exiting) {
+        startFadeOut();
+    } else if (endingStep === 'bill') {
+        endingStep = 'leave';
+        queueSay(DIALOGUE.backToWork, startFadeOut);
+    }
+}
+
+function startFadeOut() {
+    fadePhase = 'out';
+    fadeT = 0;
+}
+
+function startEnding() {
+    pendingEnding = true;
+    startFadeOut();
+}
+
+// 모든 방이 한 번씩 나올 때까지 같은 방은 다시 나오지 않는다
+function pickNextRoom() {
+    const { index, count } = window.sweepStage;
+    if (clearedRooms.size >= count) clearedRooms.clear();
+    const rooms = [];
+    for (let i = 0; i < count; i++) {
+        if (!clearedRooms.has(i) && (i !== index || count === 1)) rooms.push(i);
+    }
+    return rooms[Math.floor(Math.random() * rooms.length)];
+}
+
 // 인트로 대사가 끝난 뒤 술집주인이 뒤돌아서 퇴장하는 연출 시작
 function startMasterLeave() {
     masterFrame = 1;
@@ -286,6 +362,7 @@ async function playerInit(assets) {
 
     setupSfx();
     setupBgm();
+    window.sweepEnding.preload();
 
     player.width = cellPx();
     player.height = cellPx();
@@ -310,24 +387,56 @@ async function playerInit(assets) {
 function setupHUD() {
     const statsEl = document.getElementById('hud-stats');
     if (!statsEl || typeof UIStat === 'undefined') return;
-    hudMoney = new UIStat(['번 돈 ', { num: true }, 'G']);
+    hudMoney = new UIStat(['소지금', '', { num: true }, 'G']);
+    hudMinus = hudMoney.el.children[1];
+    hudMinus.className = 'hud-minus';
+    shownMoney = countFrom = countTo = window.sweepGetTotalMoney();
+    countT = 0;
+    setMoneyColor(shownMoney < 0);
     hudSteps = new UIStat(['걸음 수 ', { num: true }]);
     statsEl.appendChild(hudMoney.el);
     statsEl.appendChild(hudSteps.el);
+    hudRooms = document.createElement('div');
+    hudRooms.id = 'hud-rooms';
+    for (let i = 0; i < window.sweepStage.count; i++) hudRooms.appendChild(document.createElement('i'));
+    statsEl.appendChild(hudRooms);
     if (typeof UIMuteButton !== 'undefined') {
         new UIMuteButton({
             parent: document.getElementById('hud'),
             onToggle: setAudioMuted
         });
     }
-    document.getElementById('hud').style.visibility = 'visible';
+    // 숫자 그림이 오기 전에는 캔버스가 기본 크기라 HUD가 크게 벌어진다
+    Promise.all([hudMoney.nums[0]._loaded, hudSteps.nums[0]._loaded]).then(() => {
+        document.getElementById('hud').style.visibility = 'visible';
+        positionMinimap();
+    });
 }
 
-function updateHUD() {
+function setMoneyColor(inDebt) {
+    hudMinus.hidden = !inDebt;
+    hudMoney.nums[0].setColor(inDebt ? 'red' : 'white');
+}
+
+function updateHUD(dt) {
     if (!hudMoney || !hudSteps) return;
-    const money = (typeof window.sweepGetTotalMoney === 'function') ? window.sweepGetTotalMoney() : 0;
-    hudMoney.setNums(String(money));
+    const money = window.sweepGetTotalMoney();
+    if (money !== countTo) {
+        countFrom = shownMoney;
+        countTo = money;
+        countT = 0;
+    }
+    if (shownMoney !== countTo) {
+        countT += dt;
+        const duration = countTo < countFrom ? CHAR_CONFIG.MONEY_DROP_DURATION : CHAR_CONFIG.MONEY_COUNT_DURATION;
+        const ratio = Math.min(1, countT / duration);
+        const wasInDebt = shownMoney < 0;
+        shownMoney = Math.round(countFrom + (countTo - countFrom) * ratio);
+        if (wasInDebt !== shownMoney < 0) setMoneyColor(shownMoney < 0);
+    }
+    hudMoney.setNums(String(Math.abs(shownMoney)));
     hudSteps.setNums(String(player.stepCount));
+    Array.from(hudRooms.children).forEach((el, i) => el.classList.toggle('cleared', i < clearedRooms.size));
 }
 
 // 미니맵 캔버스는 실제 표시 크기보다 작게 그리고 CSS로 확대한다(SpriteNumberFont와 같은
@@ -371,7 +480,7 @@ function minimapNeeded() {
 function updateMinimap() {
     if (!minimapCtx) return;
 
-    const needed = minimapNeeded();
+    const needed = minimapNeeded() && !window.sweepEnding.active;
     minimapWrap.style.display = needed ? '' : 'none';
     if (!needed) return;
 
@@ -444,6 +553,7 @@ function loadStage() {
 }
 
 function playerGetState() {
+    if (window.sweepEnding.active) return window.sweepEnding.getCameraState();
     return {
         x: player.x,
         y: player.y,
@@ -529,6 +639,7 @@ function awardStageMoney() {
     if (typeof window.sweepAddMoney !== 'function') return;
     moneyAwarded = true;
     window.sweepAddMoney(player.lastResult.money);
+    clearedRooms.add(window.sweepStage.index);
 }
 
 // ===== 음소거 =====
@@ -622,7 +733,7 @@ function playerUpdate(dt) {
         queueSay(DIALOGUE.intro, startMasterLeave);
     }
 
-    updateHUD();
+    updateHUD(dt);
     updateMinimap();
     advanceDialogueQueue();
 
@@ -647,8 +758,19 @@ function playerUpdate(dt) {
                 window.location.href = CHAR_CONFIG.EXIT_URL;
                 return;
             }
-            window.sweepStage.applyStage(pendingStageIndex);
-            loadStage();
+            if (pendingEnding) {
+                pendingEnding = false;
+                endingStep = 'meal';
+                mealPrice = pickMealPrice();
+                window.sweepEnding.enter(mealPrice);
+            } else {
+                if (window.sweepEnding.active) {
+                    window.sweepEnding.leave();
+                    debtCleared = false;
+                }
+                window.sweepStage.applyStage(pickNextRoom());
+                loadStage();
+            }
             fadePhase = 'in';
             fadeT = 0;
         }
@@ -660,6 +782,11 @@ function playerUpdate(dt) {
         const t = Math.min(1, fadeT / CHAR_CONFIG.STAGE_FADE_DURATION);
         setFadeOpacity(1 - t);
         if (t >= 1) fadePhase = 'none';
+        return;
+    }
+
+    if (window.sweepEnding.active) {
+        updateEnding(dt);
         return;
     }
 
@@ -713,7 +840,7 @@ function playerUpdate(dt) {
                 if (!masterVisible) playDoorSfx();   // 이미 등장해 있었으면(넘긴 경우) 다시 들어오는 게 아님
                 masterVisible = true;   // 넘기지 않고 클리어했으면 이 시점에 등장
                 if (typeof window.sweepGetStageResult === 'function') {
-                    // 번 돈 반영은 여기서 하지 않는다 — 해당 등급 sfx가 재생되는 대사 줄
+                    // 소지금 반영은 여기서 하지 않는다 — 해당 등급 sfx가 재생되는 대사 줄
                     // (playLineSfx)에서 소리와 함께 올라가야 자연스럽다.
                     player.lastResult = window.sweepGetStageResult(player.stepCount);
                     queueSay(DIALOGUE.clear[player.lastResult.grade] || DIALOGUE.clear.half);
@@ -731,38 +858,38 @@ function playerUpdate(dt) {
     if (player.state === 'cleared') {
         // 말풍선(평가 대사)이 떠 있는 동안은 대기 — 닫힌 뒤부터 전환 딜레이를 센다
         if (isInteracting()) { player.clearT = 0; return; }
-        // 평가 대사가 끝나면 전환 대사(누적 번 돈 기준 분기)를 한 번 띄우고,
+        // 평가 대사가 끝나면 전환 대사(소지금과 청소한 방 수로 분기)를 한 번 띄우고,
         // 그것까지 닫힌 뒤에야 아래 전환 딜레이로 넘어간다
         if (!transitionSaid) {
             transitionSaid = true;
             awardStageMoney();   // 평가 대사에 등급 sfx 줄이 없었어도 여기서 반드시 지급
-            const money = (typeof window.sweepGetTotalMoney === 'function') ? window.sweepGetTotalMoney() : 0;
-            if (money < CHAR_CONFIG.MONEY_GOAL) {
+            if (window.sweepGetTotalMoney() < 0) {
                 queueSay(DIALOGUE.next.under);
-            } else if (!debtCleared) {
-                debtCleared = true;
-                queueSay(DIALOGUE.next.over, askToContinue);
+                return;
+            }
+            const lines = debtCleared ? [] : DIALOGUE.next.paid.slice();
+            debtCleared = true;
+            if (clearedRooms.size >= window.sweepStage.count) {
+                queueSay(lines.concat(DIALOGUE.next.finished), startEnding);
+            } else if (lines.length) {
+                queueSay(lines, askToContinue);
             } else {
                 askToContinue();
             }
             return;
         }
-        // 다음 방은 무작위 — 방 사이에 난이도·순서가 없고, 직전 방만 후보에서 제외
         player.clearT += dt;
         if (player.clearT >= CHAR_CONFIG.STAGE_CLEAR_DELAY) {
-            const st = window.sweepStage;
-            let next = st.index;
-            if (st.count > 1) {
-                while (next === st.index) next = Math.floor(Math.random() * st.count);
-            }
-            pendingStageIndex = next;
-            fadePhase = 'out';
-            fadeT = 0;
+            startFadeOut();
         }
     }
 }
 
 function playerDraw(ctx) {
+    if (window.sweepEnding.active) {
+        window.sweepEnding.draw(ctx);
+        return;
+    }
     const spriteW = 48, spriteH = 64;
     const dstX = Math.floor(player.x + player.width / 2 - spriteW / 2);
     const dstY = Math.floor(player.y + player.height - spriteH + CHAR_CONFIG.SPRITE_OFFSET_Y);
@@ -815,6 +942,7 @@ window.sweepGetStepCount = function () { return player.stepCount; };
 let bubbleAnchorMaster = false;
 
 window.getBubbleAnchor = function () {
+    if (window.sweepEnding.active) return window.sweepEnding.getBubbleRect(bubbleAnchorMaster);
     if (!bubbleAnchorMaster || !masterVisible) return null;   // null이면 엔진이 플레이어에 붙임
     return masterAnchorRect();
 };

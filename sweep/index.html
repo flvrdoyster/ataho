@@ -51,6 +51,8 @@
         window.GRID_ORIGIN = { x: 2, y: 2 }; // playfield top-left slab (tile coords)
     </script>
     <!-- Game Data & Logic -->
+    <script src="../world/maps/sakaba/data.js"></script>
+    <script>window.SAKABA_MAP = window.MAP_DATA;</script>
     <script src="../world/maps/souko/data.js"></script>
     <script src="../world/maps/souko/triggers.js"></script>
     <script src="stages.js"></script>
@@ -58,6 +60,7 @@
     <script src="../world/ui.js"></script>
     <script src="loader.js"></script>
     <script src="char_sweep.js"></script>
+    <script src="ending.js"></script>
     <script>window.onload = initGame;</script>
 </body>
 

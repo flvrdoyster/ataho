@@ -158,7 +158,7 @@ window.sweepGetMinSteps = function () {
     return stage.minSteps;
 };
 
-// ===== 보수 (스테이지 클리어 등급 → 번 돈) =====
+// ===== 보수 (스테이지 클리어 등급 → 소지금) =====
 // 등급은 비율이 아니라 최단 걸음 수 대비 절대 걸음 수 차이로 가른다 (레퍼런스 기준):
 //   완벽: 최단 걸음 수 그대로 / 성공: 최단 걸음 수 +3 이내 / 절반 성공: 그 초과
 // 완벽·성공 100G, 절반 성공 75G.
@@ -179,7 +179,9 @@ window.sweepGetStageResult = function (steps) {
     return { grade, money: STAGE_REWARD[grade] };
 };
 
-let totalMoney = 0;
+const DEBT = 1000;
+
+let totalMoney = -DEBT;
 window.sweepAddMoney = function (amount) { totalMoney += amount; };
 window.sweepGetTotalMoney = function () { return totalMoney; };
 

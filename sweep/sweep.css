@@ -5,6 +5,40 @@
     width: fit-content;
 }
 
+#hud-stats {
+    display: grid;
+    grid-template-columns: auto auto;
+    row-gap: 8px;
+}
+
+.hud-minus {
+    width: 8px;
+    height: 2px;
+    margin-right: -2px;
+    background: #ff0000;
+}
+
+.hud-minus[hidden] {
+    display: none;
+}
+
+#hud-rooms {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+#hud-rooms i {
+    width: 8px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#hud-rooms i.cleared {
+    background: #d8cfa8;
+}
+
 /* 미니맵 — 카메라가 플레이어를 따라다녀 방 전체가 안 보일 때(특히 모바일 세로 화면)
    먼지·장애물·플레이어 위치를 한눈에 보여준다. top은 좁은 화면에서 #hud가 줄바꿈돼
    높이가 달라지므로 char_sweep.js의 positionMinimap()이 #hud 실측 높이로 덮어쓴다 —
@@ -60,6 +94,7 @@
     margin: 0 0 4px;
     padding-left: 5px;
     font-size: 1rem;
+    white-space: pre-line;
     font-weight: normal;
 }
 
