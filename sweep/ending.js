@@ -1,10 +1,13 @@
-// 자리·그림 번호는 원작 장면 데이터의 값이다.
 const ENDING_CONFIG = {
-    ITEMS_PER_100G: 2,
+    PLATES_PER_100G: 3,
+    MUGS_PER_100G: 2,
+    MAX_BITES: 40,   // 씹는 횟수와 삼키는 횟수 각각의 상한. 넘는 만큼은 한 번에 더 많이 쌓는다
     ITEMS_PER_ROUND: 6,
-    FRAME_TIME: 0.11,
+    TICK: 0.048,
     START_DELAY: 0.6,
     END_DELAY: 1.2,
+    BGM_SRC: 'tavern.mp3',
+    MUNCH_SRC: 'munch.mp3',
     GULP_SRC: '../world/char/gulp.mp3'
 };
 
@@ -14,8 +17,13 @@ const ENDING_ACTORS = {
     hostess: { x: 20, y: 26 }
 };
 
-const ENDING_EAT_SEQUENCE = [0, 1, 2, 3, 2, 1];
-const ENDING_DRINK_SEQUENCE = [4, 5, 6, 7, 7, 6, 5, 4];
+// 한 칸이 TICK 하나. 한 번 먹는 동안 두 번 씹고, 잔은 기울일 때마다 하나씩 비운다
+const ENDING_EAT_FRAMES = [0, 0, 1, 2, 2, 2, 3, 0];
+const ENDING_MUNCH_TICKS = [0, 5];
+const ENDING_EMPTY_TICKS = [3, 4, 6, 7];   // 앞에 놓인 접시가 비어 있는 칸
+const ENDING_RAISE_FRAMES = [4, 5];
+const ENDING_GULP_FRAMES = [6, 7];
+const ENDING_LOWER_FRAMES = [5, 4];
 const ENDING_HOSTESS_COL = 0;
 
 // 사람보다 앞에 그리는 타일 (카운터 윗면)
@@ -28,9 +36,13 @@ window.sweepEnding = (function () {
     let tileset, sprites, atahoImg;
     let saved = null;
     let t = 0;
-    let gulps = 0;
-    let itemCount = 0;
-    let rounds = 0;
+    let frames = [];      // 칸마다 아타호 그림 번호
+    let bites = [];       // { tick, src } 소리가 나고 접시나 잔이 쌓이는 칸
+    let emptyTicks = new Set();
+    let played = 0;
+    let plateTotal = 0;
+    let mugTotal = 0;
+    let sound = null;
 
     function loadImg(src) {
         const img = new Image();
@@ -42,12 +54,36 @@ window.sweepEnding = (function () {
         tileset = loadImg(resolvePath(map.assets.tileset));
         sprites = loadImg('sakaba.png');
         atahoImg = loadImg(resolvePath('char/ataho-eat.png'));
+        loadSfxBuffer(ENDING_CONFIG.MUNCH_SRC);
         loadSfxBuffer(ENDING_CONFIG.GULP_SRC);
     }
 
+    function buildMeal(itemCount) {
+        frames = [];
+        bites = [];
+        emptyTicks = new Set();
+        for (let left = itemCount; left > 0; left -= ENDING_CONFIG.ITEMS_PER_ROUND) {
+            const count = Math.min(left, ENDING_CONFIG.ITEMS_PER_ROUND);
+            for (let i = 0; i < count; i += ENDING_MUNCH_TICKS.length) {
+                ENDING_MUNCH_TICKS.forEach(n => bites.push({ tick: frames.length + n, src: ENDING_CONFIG.MUNCH_SRC }));
+                ENDING_EMPTY_TICKS.forEach(n => emptyTicks.add(frames.length + n));
+                frames.push(...ENDING_EAT_FRAMES);
+            }
+            frames.push(...ENDING_RAISE_FRAMES);
+            for (let i = 0; i < count; i++) {
+                bites.push({ tick: frames.length + 1, src: ENDING_CONFIG.GULP_SRC });
+                frames.push(...ENDING_GULP_FRAMES);
+            }
+            frames.push(...ENDING_LOWER_FRAMES);
+        }
+    }
+
     function enter(price) {
-        itemCount = price / 100 * ENDING_CONFIG.ITEMS_PER_100G;
-        rounds = Math.ceil(itemCount / ENDING_CONFIG.ITEMS_PER_ROUND);
+        if (saved) leave();
+        plateTotal = price / 100 * ENDING_CONFIG.PLATES_PER_100G;
+        mugTotal = price / 100 * ENDING_CONFIG.MUGS_PER_100G;
+        buildMeal(Math.min(ENDING_CONFIG.MAX_BITES, mugTotal));
+        playBgm(ENDING_CONFIG.BGM_SRC);
         saved = { tilesetImg, tileGrid, mapWidth, mapHeight, override: window.getFloorTileOverride };
         const cols = Math.max(...map.tiles.map(tile => tile.gx)) + 1;
         const rows = Math.max(...map.tiles.map(tile => tile.gy)) + 1;
@@ -59,7 +95,7 @@ window.sweepEnding = (function () {
         mapHeight = rows * T;
         window.getFloorTileOverride = undefined;
         t = 0;
-        gulps = 0;
+        played = 0;
     }
 
     function leave() {
@@ -71,20 +107,23 @@ window.sweepEnding = (function () {
         saved = null;
     }
 
-    const mealTime = () => Math.max(0, t - ENDING_CONFIG.START_DELAY);
-    const eatFrames = ENDING_EAT_SEQUENCE.length;
-    const drinkFrames = ENDING_DRINK_SEQUENCE.length;
-    const roundFrames = eatFrames + drinkFrames;
-    const roundTime = roundFrames * ENDING_CONFIG.FRAME_TIME;
-    const mealLength = () => rounds * roundTime;
+    const mealTick = () => Math.floor(Math.max(0, t - ENDING_CONFIG.START_DELAY) / ENDING_CONFIG.TICK);
+    const mealEnd = () => ENDING_CONFIG.START_DELAY + frames.length * ENDING_CONFIG.TICK;
+
+    // 원작처럼 새 소리가 앞 소리를 끊는다
+    function playBite(src) {
+        playSfxBuffer(src).then(next => {
+            if (sound) sound.stop();
+            sound = next;
+        });
+    }
 
     function update(dt) {
         t += dt;
-        const nextGulp = gulps * roundTime + (eatFrames + 2) * ENDING_CONFIG.FRAME_TIME;
-        if (gulps < rounds && mealTime() >= nextGulp) {
-            gulps++;
-            playSfxBuffer(ENDING_CONFIG.GULP_SRC);
-        }
+        if (t < ENDING_CONFIG.START_DELAY) return;
+        const due = bites.filter(bite => bite.tick <= mealTick()).length;
+        if (due > played) playBite(bites[due - 1].src);
+        played = due;
     }
 
     function sprite(ctx, sx, sy, w, h, x, y) {
@@ -110,17 +149,16 @@ window.sweepEnding = (function () {
     }
 
     function draw(ctx) {
-        const elapsed = mealTime();
-        const finished = elapsed >= mealLength();
-        const totalFrames = Math.min(Math.floor(elapsed / ENDING_CONFIG.FRAME_TIME), rounds * roundFrames);
-        const round = Math.floor(totalFrames / roundFrames);
-        const frame = totalFrames % roundFrames;
-
-        // 먹는 동안에는 접시가, 마시는 동안에는 잔이 쌓인다
-        const perRound = ENDING_CONFIG.ITEMS_PER_ROUND;
-        const plates = Math.min(itemCount, round * perRound + Math.floor(Math.min(1, frame / eatFrames) * perRound));
-        const mugs = Math.min(itemCount, round * perRound + Math.floor(Math.max(0, (frame - eatFrames) / drinkFrames) * perRound));
-        const atahoFrame = finished ? 0 : [...ENDING_EAT_SEQUENCE, ...ENDING_DRINK_SEQUENCE][frame];
+        const tick = mealTick();
+        const finished = tick >= frames.length;
+        const eaten = bites.slice(0, played);
+        const munches = eaten.filter(bite => bite.src === ENDING_CONFIG.MUNCH_SRC).length;
+        const perKind = bites.length / 2;
+        const plates = Math.floor(plateTotal * munches / perKind);
+        const mugs = Math.floor(mugTotal * (eaten.length - munches) / perKind);
+        const started = played > 0;
+        const plateEmpty = finished || emptyTicks.has(tick);
+        const atahoFrame = finished ? 0 : frames[tick];
 
         const { ataho, master, hostess } = ENDING_ACTORS;
         ctx.drawImage(atahoImg, atahoFrame * 48, 0, 48, 64, ataho.x * T, ataho.y * T, 48, 64);
@@ -128,12 +166,12 @@ window.sweepEnding = (function () {
         person(ctx, ENDING_HOSTESS_COL, hostess);
         ctx.drawImage(masterImg, 0, 0, 32, 64, master.x * T + 8, master.y * T, 32, 64);
 
-        sprite(ctx, finished ? 384 : 288, 112, 48, 32, 18, 22);
-        sprite(ctx, finished ? 384 : 336, 112, 48, 32, 31, 22);
-        sprite(ctx, finished ? 32 : 0, 144, 32, 32, 25, 22);
-        sprite(ctx, finished ? 48 : 0, 64, 48, 48, 22, 21);
-        sprite(ctx, 0, 112, 48, 32, 26, 21);
+        sprite(ctx, started ? 384 : 288, 112, 48, 32, 18, 22);
+        sprite(ctx, started ? 384 : 336, 112, 48, 32, 30, 22);
+        sprite(ctx, started ? 32 : 0, 144, 32, 32, 22.5, 22);
         stack(ctx, plates, 8, 48, 64, 48, 20, 21);
+        sprite(ctx, plateEmpty ? 48 : 0, 64, 48, 48, 24, 21);
+        sprite(ctx, 0, 112, 48, 32, 26, 21.75);
         stack(ctx, mugs, 6, 0, 112, 32, 28, 22);
     }
 
@@ -145,7 +183,7 @@ window.sweepEnding = (function () {
     return {
         preload, enter, leave, update, draw,
         get active() { return saved !== null; },
-        get done() { return mealTime() >= mealLength() + ENDING_CONFIG.END_DELAY; },
+        get done() { return t >= mealEnd() + ENDING_CONFIG.END_DELAY; },
         getCameraState: () => center,
         getBubbleRect: (isMaster) => bubbleRect(isMaster ? ENDING_ACTORS.master : ENDING_ACTORS.ataho)
     };

@@ -35,6 +35,7 @@ const CHAR_CONFIG = {
     NEXT_DEBT_MIN: 800,        // 술값을 내고 남는 외상의 범위
     NEXT_DEBT_MAX: 1200,
     MEAL_DISCOUNT: 200,
+    MONEY_MAX: 9999,
     EXIT_URL: '../index.html',
     MASTER_SRC: 'master_all.png',  // 페이지(sweep/) 기준 상대 경로, 32x64 2프레임(정면/뒷모습) 가로 배치
     MASTER_LEAVE_DELAY: 0.6,       // 뒷모습으로 돌아선 뒤 사라지기까지 대기(s)
@@ -117,17 +118,18 @@ const DIALOGUE = {
         title: '더 할 거야?',
         items: [
             { label: '좋아', action: 'continue' },
-            { label: '그만 봐줘', action: 'quit' }
+            { label: '그만 할래', action: 'quit' }
         ]
     },
     bill: (total, price) => [
         { text: `자네 잘도 마시네\n전부 ${total}G이지만\n깎아서 ${price}G만 내게`, speaker: 'master' },
         { text: `${price}G!?\n뭐, 뭔가 착각이겠지?`, speaker: 'ataho' },
         { text: '무슨 소리야?\n이렇게 먹고 마셨잖아', speaker: 'master', charge: true },
-        { text: '미안하네만\n돈이 모자라는군…', speaker: 'ataho' }
+        { text: '미안하네만\n돈이 모자라는군…', speaker: 'ataho' },
+        { text: '뭐라고!?', speaker: 'master' }
     ],
     workMenu: {
-        title: '뭐라고!?\n그럼 몸으로 때워야지?',
+        title: '그럼 몸으로 때워야지?',
         items: [
             { label: '알았네', action: 'continue' },
             { label: '싫네', action: 'quit' }
@@ -141,7 +143,7 @@ const DIALOGUE = {
 // ===== State =====
 let walkImg, sweepImg, masterImg;
 let bgm = null;
-let hudMoney, hudMinus, hudSteps, hudRooms;
+let hudMoney, hudMinus, hudSteps;
 let shownMoney, countFrom, countTo, countT;
 let minimapCanvas, minimapCtx, minimapWrap;
 let masterVisible = false;   // 술집주인이 이번 방 문 앞에 나타났는지
@@ -156,8 +158,9 @@ let fadeT = 0;
 let pendingEnding = false;
 let endingStep = 'meal';      // 'meal' | 'bill' | 'leave'
 let mealPrice = 0;
-const clearedRooms = new Set();   // 이번 바퀴에서 청소한 방
+const clearedRooms = new Set();   // 모든 방이 한 번씩 나오면 비운다
 let debtCleared = false;
+let stopping = false;         // 청소를 마치고 술집으로 가는 중
 let exiting = false;
 
 const player = {
@@ -387,7 +390,7 @@ async function playerInit(assets) {
 function setupHUD() {
     const statsEl = document.getElementById('hud-stats');
     if (!statsEl || typeof UIStat === 'undefined') return;
-    hudMoney = new UIStat(['소지금', '', { num: true }, 'G']);
+    hudMoney = new UIStat(['소지금', '', { num: true, src: 'num_money.png' }, 'G']);
     hudMinus = hudMoney.el.children[1];
     hudMinus.className = 'hud-minus';
     shownMoney = countFrom = countTo = window.sweepGetTotalMoney();
@@ -396,10 +399,6 @@ function setupHUD() {
     hudSteps = new UIStat(['걸음 수 ', { num: true }]);
     statsEl.appendChild(hudMoney.el);
     statsEl.appendChild(hudSteps.el);
-    hudRooms = document.createElement('div');
-    hudRooms.id = 'hud-rooms';
-    for (let i = 0; i < window.sweepStage.count; i++) hudRooms.appendChild(document.createElement('i'));
-    statsEl.appendChild(hudRooms);
     if (typeof UIMuteButton !== 'undefined') {
         new UIMuteButton({
             parent: document.getElementById('hud'),
@@ -436,7 +435,7 @@ function updateHUD(dt) {
     }
     hudMoney.setNums(String(Math.abs(shownMoney)));
     hudSteps.setNums(String(player.stepCount));
-    Array.from(hudRooms.children).forEach((el, i) => el.classList.toggle('cleared', i < clearedRooms.size));
+    hudSteps.el.hidden = window.sweepEnding.active;
 }
 
 // 미니맵 캔버스는 실제 표시 크기보다 작게 그리고 CSS로 확대한다(SpriteNumberFont와 같은
@@ -596,12 +595,13 @@ function loadSfxBuffer(src) {
 
 function playSfxBuffer(src) {
     const ctx = getAudioContext();
-    Promise.resolve(loadSfxBuffer(src)).then(buffer => {
-        if (!buffer) return;
+    return loadSfxBuffer(src).then(buffer => {
+        if (!buffer) return null;
         const source = ctx.createBufferSource();
         source.buffer = buffer;
         source.connect(sfxGain);
         source.start(0);
+        return source;
     });
 }
 
@@ -688,6 +688,12 @@ function setupBgm() {
     resume();   // 제스처 전이라 대부분 거부되지만, 정책상 허용된 환경이면 바로 시작
 }
 
+function playBgm(src) {
+    if (!bgm) return;
+    bgm.src = src;
+    if (!audioMuted) bgm.play().catch(() => { });
+}
+
 function readInput() {
     if (keys.ArrowUp || keys.w) return { dx: 0, dy: -1, dir: 2 };
     if (keys.ArrowDown || keys.s) return { dx: 0, dy: 1, dir: 0 };
@@ -766,6 +772,7 @@ function playerUpdate(dt) {
             } else {
                 if (window.sweepEnding.active) {
                     window.sweepEnding.leave();
+                    playBgm(CHAR_CONFIG.BGM_SRC);
                     debtCleared = false;
                 }
                 window.sweepStage.applyStage(pickNextRoom());
@@ -858,7 +865,7 @@ function playerUpdate(dt) {
     if (player.state === 'cleared') {
         // 말풍선(평가 대사)이 떠 있는 동안은 대기 — 닫힌 뒤부터 전환 딜레이를 센다
         if (isInteracting()) { player.clearT = 0; return; }
-        // 평가 대사가 끝나면 전환 대사(소지금과 청소한 방 수로 분기)를 한 번 띄우고,
+        // 평가 대사가 끝나면 전환 대사(소지금으로 분기)를 한 번 띄우고,
         // 그것까지 닫힌 뒤에야 아래 전환 딜레이로 넘어간다
         if (!transitionSaid) {
             transitionSaid = true;
@@ -867,15 +874,20 @@ function playerUpdate(dt) {
                 queueSay(DIALOGUE.next.under);
                 return;
             }
-            const lines = debtCleared ? [] : DIALOGUE.next.paid.slice();
-            debtCleared = true;
-            if (clearedRooms.size >= window.sweepStage.count) {
-                queueSay(lines.concat(DIALOGUE.next.finished), startEnding);
-            } else if (lines.length) {
-                queueSay(lines, askToContinue);
-            } else {
+            if (window.sweepGetTotalMoney() + STAGE_REWARD.perfect > CHAR_CONFIG.MONEY_MAX) {
+                stopping = true;
+            } else if (debtCleared) {
                 askToContinue();
+            } else {
+                debtCleared = true;
+                fetch(ENDING_CONFIG.BGM_SRC).catch(() => { });
+                queueSay(DIALOGUE.next.paid, askToContinue);
             }
+            return;
+        }
+        if (stopping) {
+            stopping = false;
+            queueSay(DIALOGUE.next.finished, startEnding);
             return;
         }
         player.clearT += dt;
@@ -926,7 +938,9 @@ function drawMaster(ctx) {
 }
 
 function playerOnAction(actionType) {
-    if (actionType === 'quit') exiting = true;
+    if (actionType !== 'quit') return;
+    if (window.sweepEnding.active) exiting = true;
+    else stopping = true;
 }
 
 // 뒤로 가기로 복원되면 페이드아웃된 화면에 멈춰 있게 된다

@@ -5,38 +5,16 @@
     width: fit-content;
 }
 
-#hud-stats {
-    display: grid;
-    grid-template-columns: auto auto;
-    row-gap: 8px;
-}
-
 .hud-minus {
     width: 8px;
     height: 2px;
     margin-right: -2px;
-    background: #ff0000;
+    background: #ff524a;
 }
 
-.hud-minus[hidden] {
+.hud-minus[hidden],
+#hud-stats > [hidden] {
     display: none;
-}
-
-#hud-rooms {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-}
-
-#hud-rooms i {
-    width: 8px;
-    height: 8px;
-    background: rgba(0, 0, 0, 0.45);
-}
-
-#hud-rooms i.cleared {
-    background: #d8cfa8;
 }
 
 /* 미니맵 — 카메라가 플레이어를 따라다녀 방 전체가 안 보일 때(특히 모바일 세로 화면)
@@ -87,15 +65,13 @@
 
 #dynamic-modal .modal-content {
     min-width: 0;
-    padding: 10px 20px 10px 15px;
+    padding: 10px 15px;
 }
 
 #dynamic-modal h2 {
-    margin: 0 0 4px;
-    padding-left: 5px;
-    font-size: 1rem;
-    white-space: pre-line;
-    font-weight: normal;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
 }
 
 #dynamic-modal ul {
@@ -111,7 +87,7 @@
 
 #dynamic-modal li a {
     position: relative;
-    padding: 6px 4px 6px 20px;
+    padding: 0 0 0 1em;
     text-align: left;
 }
 
@@ -123,11 +99,26 @@
 #dynamic-modal a.focused::before {
     content: '▶\FE0E';
     position: absolute;
-    left: 2px;
+    left: 0;
     top: 50%;
     font-size: 0.75em;
     line-height: 1;
     transform: translateY(-50%);
+}
+
+/* 글줄 간격은 그대로 두고 누르는 영역만 넓힌다 */
+#dynamic-modal li a::after {
+    content: '';
+    position: absolute;
+    inset: 0 -12px;
+}
+
+#dynamic-modal li:first-child a::after {
+    top: -12px;
+}
+
+#dynamic-modal li:last-child a::after {
+    bottom: -10px;
 }
 
 #dynamic-modal .modal-content::before,
@@ -168,4 +159,15 @@
 
 #ui-layer:has(#dynamic-modal:not(.hidden)) #action-btns {
     visibility: hidden;
+}
+
+/* 저작권 문구 바로 위 */
+#action-btns {
+    bottom: 60px;
+}
+
+@media (max-width: 768px) {
+    #action-btns {
+        bottom: 32px;
+    }
 }
