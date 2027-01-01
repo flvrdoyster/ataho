@@ -158,10 +158,10 @@ window.sweepEnding = (function () {
         const mugs = Math.floor(mugTotal * (eaten.length - munches) / perKind);
         const started = played > 0;
         const plateEmpty = finished || emptyTicks.has(tick);
-        const atahoFrame = finished ? 0 : frames[tick];
+        const eating = started && !finished;
 
         const { ataho, master, hostess } = ENDING_ACTORS;
-        ctx.drawImage(atahoImg, atahoFrame * 48, 0, 48, 64, ataho.x * T, ataho.y * T, 48, 64);
+        ctx.drawImage(eating ? atahoImg : walkImg, eating ? frames[tick] * 48 : 0, 0, 48, 64, ataho.x * T, ataho.y * T, 48, 64);
         drawFrontTiles(ctx);
         person(ctx, ENDING_HOSTESS_COL, hostess);
         ctx.drawImage(masterImg, 0, 0, 32, 64, master.x * T + 8, master.y * T, 32, 64);
