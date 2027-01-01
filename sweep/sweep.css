@@ -40,3 +40,97 @@
     pointer-events: none;
     z-index: 2000;
 }
+
+#speech-bubble {
+    white-space: pre-line;
+}
+
+#dynamic-modal,
+#dynamic-modal.hidden {
+    z-index: 2000;
+    transition: none;
+}
+
+#dynamic-modal .modal-content {
+    min-width: 0;
+    padding: 10px 20px 10px 15px;
+}
+
+#dynamic-modal h2 {
+    margin: 0 0 4px;
+    padding-left: 5px;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+#dynamic-modal ul {
+    width: max-content;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+#dynamic-modal li {
+    margin: 0;
+}
+
+#dynamic-modal li a {
+    position: relative;
+    padding: 6px 4px 6px 20px;
+    text-align: left;
+}
+
+#dynamic-modal a.focused {
+    background: none;
+    box-shadow: none;
+}
+
+#dynamic-modal a.focused::before {
+    content: '▶\FE0E';
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    font-size: 0.75em;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+#dynamic-modal .modal-content::before,
+#dynamic-modal .modal-content::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--bubble-tail-x, 50%) - 2px);
+    transform: translateX(-50%);
+    border-style: solid;
+}
+
+#dynamic-modal .modal-content::after {
+    bottom: -10px;
+    border-width: 10px 10px 0;
+    border-color: black transparent transparent;
+}
+
+#dynamic-modal .modal-content::before {
+    bottom: -7px;
+    z-index: 1;
+    border-width: 8px 8px 0;
+    border-color: white transparent transparent;
+}
+
+#dynamic-modal.flip-below .modal-content::after {
+    top: -10px;
+    bottom: auto;
+    border-width: 0 10px 10px;
+    border-color: transparent transparent black;
+}
+
+#dynamic-modal.flip-below .modal-content::before {
+    top: -7px;
+    bottom: auto;
+    border-width: 0 8px 8px;
+    border-color: transparent transparent white;
+}
+
+#ui-layer:has(#dynamic-modal:not(.hidden)) #action-btns {
+    visibility: hidden;
+}

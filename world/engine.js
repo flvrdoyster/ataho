@@ -254,6 +254,7 @@ async function initGame() {
     // Input
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', clearInput);
     canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
     canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
     canvas.addEventListener('touchend', handleTouchEnd, { passive: false });
@@ -728,6 +729,13 @@ function onKeyUp(e) {
     if (keys.hasOwnProperty(e.key)) keys[e.key] = false;
 }
 
+function clearInput() {
+    Object.keys(keys).forEach(k => keys[k] = false);
+    pointerInput.active = false;
+    pointerInput.dx = 0;
+    pointerInput.dy = 0;
+}
+
 function handleTouchStart(e) {
     if (e.target !== canvas) return;
     e.preventDefault();
@@ -820,10 +828,7 @@ function update(dt) {
     // Freeze player input while a bubble or menu is open. Done once here so every
     // character module stops uniformly — no per-module interaction handling.
     if (isInteracting()) {
-        for (const k in keys) keys[k] = false;
-        pointerInput.active = false;
-        pointerInput.dx = 0;
-        pointerInput.dy = 0;
+        clearInput();
     }
 
     // Character update

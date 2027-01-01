@@ -30,8 +30,8 @@ const CHAR_CONFIG = {
     SPRITE_OFFSET_Y: -16,   // 스프라이트를 판석보다 한 타일 위로 (발 위치 보정)
     STAGE_CLEAR_DELAY: 0.8, // 방 클리어 후 다음 방으로 넘어가기까지 대기(s)
     STAGE_FADE_DURATION: 0.3, // 스테이지 전환 페이드 인/아웃 각각 걸리는 시간(s)
-    MONEY_GOAL: 1000,       // 외상 술값 — 전환 대사(DIALOGUE.next) 분기 기준.
-                            // 정식 클리어 조건/선택지는 Step 7에서 확정 예정
+    MONEY_GOAL: 1000,       // 외상 술값
+    EXIT_URL: '../index.html',
     MASTER_SRC: 'master_all.png',  // 페이지(sweep/) 기준 상대 경로, 32x64 2프레임(정면/뒷모습) 가로 배치
     MASTER_LEAVE_DELAY: 0.6,       // 뒷모습으로 돌아선 뒤 사라지기까지 대기(s)
     DOOR_SFX: 'door.mp3',          // 술집주인 등장/퇴장 공용 효과음
@@ -60,51 +60,57 @@ const MINIMAP_CONFIG = {
 };
 
 // ===== 대사 데이터 =====
-// 원작 번역(suiko-web-v2 kr-patch) 기준. speaker: 'master'(문 앞 술집주인) | 'ataho'(플레이어)
+// speaker: 'master'(문 앞 술집주인) | 'ataho'(플레이어)
 const DIALOGUE = {
     intro: [
-        { text: '마루바닥에 먼지가 잔뜩 묻어있지? 그걸 전부 치워야 해', speaker: 'master' },
-        { text: '방 하나에 100G씩 주지! 대신 빨리빨리 해야 해', speaker: 'master' },
-        { text: '하지만 멍청하게 같은 곳을 여러 번 치우면 방 하나에 75G로 줄이겠어', speaker: 'master' },
-        { text: '같은 곳을 여러 번 지나치지 않고 모든 방을 청소하면 되는 거잖아!', speaker: 'ataho' },
-        { text: '…쳇, 별 거 아니구만', speaker: 'ataho' }
+        { text: '마룻바닥에 먼지가 잔뜩 쌓여있지?\n그걸 전부 청소하게', speaker: 'master' },
+        { text: '방 하나에 100G씩 쳐주지\n효율 좋게 척척 해주게', speaker: 'master' },
+        { text: '알겠나? 멍청히 같은 곳을\n여러 번 치우고 있으면\n방 하나 75G로 감봉하겠어', speaker: 'master' },
+        { text: '한붓그리기 하듯이 안 겹치도록\n방 전체를 청소하면 된다는 것이로구먼', speaker: 'ataho' },
+        { text: '…뭐야 간단하잖아', speaker: 'ataho' }
     ],
     overshoot: [
-        { text: '뭐야? 아직 못 끝냈어? 빨리 안 끝내면 75G야!', speaker: 'master' },
-        { text: '알았어, 알았다구', speaker: 'ataho' }
+        { text: '뭐야 아직 안 끝났어?\n빨리 안 끝내면 감봉이야', speaker: 'master' },
+        { text: '알고 있다구', speaker: 'ataho' }
     ],
     halfWarning: [
-        { text: '이봐 아직 멀었어? 요령이 좋아야지!!', speaker: 'master' },
-        { text: '…제길, 왜 내가 이런 일을 해야만 하지?', speaker: 'ataho' }
+        { text: '이~봐 아직인가~?\n요령이 없잖아', speaker: 'master' },
+        { text: '…제길 내가 왜\n이런 걸 해야 하지!', speaker: 'ataho' }
     ],
     // 각 줄에 붙는 두 속성은 서로 독립적으로 지정한다(다른 줄에 따로 달아도 됨):
     //   sfx: 그 줄이 뜨는 시점에 재생할 효과음('door' | CLEAR_SFX 등급명)
     //   pay: true면 그 줄이 뜨는 시점에 이번 클리어 보수를 지급
     clear: {
         perfect: [
-            { text: '호오… 벌써 끝냈나? 꽤 잘하는구만', speaker: 'master', sfx: 'perfect', pay: true },
-            { text: '이런 거야 식은 죽 먹기지', speaker: 'ataho' }
+            { text: '호… 벌써 끝냈나?\n제법이잖아', speaker: 'master', sfx: 'perfect', pay: true },
+            { text: '허허 이 정도야 간단하지', speaker: 'ataho' }
         ],
         success: [
-            { text: '겨우 끝냈군, 어쨌든 합격일세!', speaker: 'master', sfx: 'success', pay: true },
-            { text: '조금만 분발했으면 최단 루트로도 가능했는데', speaker: 'ataho' }
+            { text: '겨우 끝냈나\n어쨌든 합격일세', speaker: 'master', sfx: 'success', pay: true },
+            { text: '음… 분발했다면\n최단 루트도 가능했는데…', speaker: 'ataho' }
         ],
         half: [
             { text: '겨우 끝냈군', speaker: 'master' },
-            { text: '시간을 초과했으니 유감이네만 청소비는 75G네!', speaker: 'master', sfx: 'half', pay: true },
-            { text: '뭐라구!?', speaker: 'ataho' }
+            { text: '시간을 초과했으니 유감이네만\n청소비는 75G일세', speaker: 'master', sfx: 'half', pay: true },
+            { text: '데엥!', speaker: 'ataho' }
         ]
     },
     // 클리어 대사가 끝난 뒤, 다음 방으로 넘어가기 직전 — 누적 번 돈 기준 분기
     next: {
-        under: [   // 아직 외상 술값(MONEY_GOAL) 미달
-            { text: '외상 술값만큼 일하려면 멀었어, 다른 방으로 가세!', speaker: 'master' },
-            { text: '휴우… 아직도 멀었군', speaker: 'ataho' }
+        under: [
+            { text: '외상 술값만큼 일하려면 멀었어\n다음 방으로 가세', speaker: 'master' },
+            { text: '휴우… 아직 멀었나', speaker: 'ataho' }
         ],
-        over: [    // 목표 달성 — 선택지("계속할텐가?")는 Step 7에서, 지금은 대사만 하고 무한 계속
-            { text: '이제 외상 술값만큼의 일은 끝났네!', speaker: 'master' },
-            { text: '자, 청소도 끝났으니 돌아가세', speaker: 'master' },
-            { text: '계속할텐가? 좋을 대로 하게', speaker: 'master' }
+        over: [
+            { text: '이제 외상 술값만큼은\n일해 줬군', speaker: 'master' },
+            { text: '좋아 청소는 끝일세\n술집으로 돌아가세', speaker: 'master' }
+        ]
+    },
+    quitMenu: {
+        title: '더 할 거야?',
+        items: [
+            { label: '좋아', action: 'continue' },
+            { label: '그만 봐줘', action: 'quit' }
         ]
     }
 };
@@ -124,6 +130,8 @@ let fadeEl = null;
 let fadePhase = 'none';      // 'none' | 'out' | 'in' — 스테이지 전환 화면 페이드
 let fadeT = 0;
 let pendingStageIndex = null;
+let debtCleared = false;
+let exiting = false;
 
 const player = {
     x: 0, y: 0,
@@ -247,6 +255,11 @@ function advanceDialogueQueue() {
         dialogueOnComplete = null;
         cb();
     }
+}
+
+function askToContinue() {
+    bubbleAnchorMaster = true;
+    openModal(DIALOGUE.quitMenu);
 }
 
 // 인트로 대사가 끝난 뒤 술집주인이 뒤돌아서 퇴장하는 연출 시작
@@ -628,6 +641,11 @@ function playerUpdate(dt) {
         const t = Math.min(1, fadeT / CHAR_CONFIG.STAGE_FADE_DURATION);
         setFadeOpacity(t);
         if (t >= 1) {
+            if (exiting) {
+                fadePhase = 'done';
+                window.location.href = CHAR_CONFIG.EXIT_URL;
+                return;
+            }
             window.sweepStage.applyStage(pendingStageIndex);
             loadStage();
             fadePhase = 'in';
@@ -635,6 +653,7 @@ function playerUpdate(dt) {
         }
         return;
     }
+    if (fadePhase === 'done') return;
     if (fadePhase === 'in') {
         fadeT += dt;
         const t = Math.min(1, fadeT / CHAR_CONFIG.STAGE_FADE_DURATION);
@@ -717,7 +736,14 @@ function playerUpdate(dt) {
             transitionSaid = true;
             awardStageMoney();   // 평가 대사에 등급 sfx 줄이 없었어도 여기서 반드시 지급
             const money = (typeof window.sweepGetTotalMoney === 'function') ? window.sweepGetTotalMoney() : 0;
-            queueSay(money >= CHAR_CONFIG.MONEY_GOAL ? DIALOGUE.next.over : DIALOGUE.next.under);
+            if (money < CHAR_CONFIG.MONEY_GOAL) {
+                queueSay(DIALOGUE.next.under);
+            } else if (!debtCleared) {
+                debtCleared = true;
+                queueSay(DIALOGUE.next.over, askToContinue);
+            } else {
+                askToContinue();
+            }
             return;
         }
         // 다음 방은 무작위 — 방 사이에 난이도·순서가 없고, 직전 방만 후보에서 제외
@@ -771,11 +797,14 @@ function drawMaster(ctx) {
         Math.floor(r.x), Math.floor(r.y), r.width, r.height);
 }
 
-function playerOnAction(actionType, count = Infinity) {
-    // 트리거 메뉴 액션 (미니게임에서는 리셋만)
-    player.state = 'idle';
-    Object.keys(keys).forEach(k => keys[k] = false);
+function playerOnAction(actionType) {
+    if (actionType === 'quit') exiting = true;
 }
+
+// 뒤로 가기로 복원되면 페이드아웃된 화면에 멈춰 있게 된다
+window.addEventListener('pageshow', (e) => {
+    if (e.persisted && exiting) window.location.reload();
+});
 
 window.sweepGetStepCount = function () { return player.stepCount; };
 
