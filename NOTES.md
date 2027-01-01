@@ -171,6 +171,7 @@ node scripts/gen_site_index.js --check  # 어긋나면 exit 1
 ```
 node scripts/test_balance.js          # 전체
 node scripts/test_balance.js 점프     # 이름에 들어간 말로 골라서
+node scripts/test_sweep.js            # 술창고 청소, 고르는 방법은 같다
 ```
 
 난이도 테스트는 가상 플레이어의 완주율을 정해 둔 값과 비교한다. 난이도를 일부러 바꿨으면 그 값도 함께 고친다
