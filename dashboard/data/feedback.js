@@ -9,5 +9,5 @@ window.DASHBOARD_FEEDBACK = {
  },
  "sheetUrl": "https://docs.google.com/spreadsheets/d/10IdRL3n0wKav9TvPbS0kkm5Pq6fAaMxDNWauTNYy5cE/edit",
  "total": 3,
- "updatedAt": "2027-01-01 10:15"
+ "updatedAt": "2027-01-02 10:07"
 };
